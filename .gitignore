@@ -1,0 +1,41 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# Testing & coverage
+/coverage
+
+# Next.js & build outputs
+/.next/
+/out/
+/dist/
+/build/
+*.log
+
+# Environment files (keep .env.example)
+.env
+.env.*
+!.env.example
+
+# Vercel
+.vercel
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# OS & IDE artefacts
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Local raw client archive (optimised runtime assets are committed in public/media/)
+/Thennan_Cholai_Media/

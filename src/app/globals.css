@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+:root {
+  --color-forest: #18362b;
+  --color-forest-deep: #11261e;
+  --color-cream: #f9f6ed;
+  --color-sand: #efe9d8;
+  --color-sand-strong: #e4dac2;
+  --color-sand-border: #dcd3bc;
+  --color-burgundy: #7a2e3a;
+  --color-burgundy-hover: #63232d;
+  --color-gold: #c89b54;
+  --color-gold-hover: #b88a42;
+  --color-charcoal: #1f2421;
+  --color-muted: #4e5953;
+  --color-ivory: #f9f6ed;
+  --color-ivory-muted: #c9d3cd;
+  --color-veg: #2e6f40;
+}
+
+@theme inline {
+  --color-forest: var(--color-forest);
+  --color-forest-deep: var(--color-forest-deep);
+  --color-cream: var(--color-cream);
+  --color-sand: var(--color-sand);
+  --color-sand-strong: var(--color-sand-strong);
+  --color-sand-border: var(--color-sand-border);
+  --color-burgundy: var(--color-burgundy);
+  --color-burgundy-hover: var(--color-burgundy-hover);
+  --color-gold: var(--color-gold);
+  --color-gold-hover: var(--color-gold-hover);
+  --color-charcoal: var(--color-charcoal);
+  --color-muted: var(--color-muted);
+  --color-ivory: var(--color-ivory);
+  --color-ivory-muted: var(--color-ivory-muted);
+  --color-veg: var(--color-veg);
+
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+  --font-tamil: var(--font-noto-tamil), sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+}
