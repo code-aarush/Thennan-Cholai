@@ -37,12 +37,8 @@ export function Reveal({ children, delayMs = 0, className = '' }: RevealProps) {
   return (
     <div
       ref={ref}
-      style={
-        reducedMotion
-          ? undefined
-          : { transitionDelay: `${delayMs}ms` }
-      }
-      className={`transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+      style={reducedMotion ? undefined : { transitionDelay: `${delayMs}ms` }}
+      className={`transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
         isShown ? 'translate-y-0 opacity-100' : 'translate-y-5 opacity-0'
       } ${className}`.trim()}
     >
@@ -50,4 +46,3 @@ export function Reveal({ children, delayMs = 0, className = '' }: RevealProps) {
     </div>
   );
 }
-

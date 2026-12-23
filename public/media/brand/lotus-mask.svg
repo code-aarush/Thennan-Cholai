@@ -1,0 +1,14 @@
+<svg viewBox="0 0 1000 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g transform="translate(500 500)">
+    <circle cx="0" cy="0" r="245" fill="#000000" />
+    <ellipse cx="0" cy="-255" rx="145" ry="230" fill="#000000" />
+    <ellipse cx="0" cy="-255" rx="145" ry="230" transform="rotate(45)" fill="#000000" />
+    <ellipse cx="0" cy="-255" rx="145" ry="230" transform="rotate(90)" fill="#000000" />
+    <ellipse cx="0" cy="-255" rx="145" ry="230" transform="rotate(135)" fill="#000000" />
+    <ellipse cx="0" cy="-255" rx="145" ry="230" transform="rotate(180)" fill="#000000" />
+    <ellipse cx="0" cy="-255" rx="145" ry="230" transform="rotate(225)" fill="#000000" />
+    <ellipse cx="0" cy="-255" rx="145" ry="230" transform="rotate(270)" fill="#000000" />
+    <ellipse cx="0" cy="-255" rx="145" ry="230" transform="rotate(315)" fill="#000000" />
+    <circle cx="0" cy="0" r="355" fill="#000000" />
+  </g>
+</svg>

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu } from 'lucide-react';
@@ -10,29 +11,15 @@ import { Container } from '@/components/ui/Container';
 import { Button } from '@/components/ui/Button';
 import { MobileNav } from '@/components/layout/MobileNav';
 
-const SECTION_IDS = [
-  'act-arrival',
-  'act-grove',
-  'act-table',
-  'act-fire',
-  'act-invitation',
-];
-
 export function Header() {
   const pathname = usePathname();
   const { openReservation } = useReservation();
   const [isScrolled, setIsScrolled] = useState(false);
-  const [scrollRatio, setScrollRatio] = useState(0);
-  const [activeSection, setActiveSection] = useState('act-arrival');
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
-      const y = window.scrollY;
-      setIsScrolled(y > 48);
-      const maxScroll =
-        document.documentElement.scrollHeight - window.innerHeight;
-      setScrollRatio(maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0);
+      setIsScrolled(window.scrollY > 24);
     };
 
     onScroll();
@@ -40,67 +27,55 @@ export function Header() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  useEffect(() => {
-    const elements = SECTION_IDS.map((id) => document.getElementById(id)).filter(
-      (el): el is HTMLElement => el !== null
-    );
-    if (elements.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        }
-      },
-      { rootMargin: '-40% 0px -45% 0px', threshold: 0.01 }
-    );
-
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, [pathname]);
-
-  const isHome = pathname === '/';
-  const useSolidSurface = !isHome || isScrolled;
-
   return (
     <>
       <header
-        className={`${
-          isHome ? 'fixed top-0 left-0 right-0' : 'sticky top-0'
-        } z-40 w-full transition-colors duration-300 ${
-          useSolidSurface
-            ? 'border-b border-gold/20 bg-forest/95 text-ivory backdrop-blur-sm'
-            : 'border-b border-transparent bg-gradient-to-b from-forest-deep/85 via-forest-deep/45 to-transparent text-ivory'
+        className={`sticky top-0 z-40 w-full border-b transition-[background-color,border-color,box-shadow] duration-300 ${
+          isScrolled
+            ? 'border-peach-border bg-white-canvas/95 text-ink shadow-[0_6px_24px_rgba(42,20,14,0.06)] backdrop-blur-sm'
+            : 'border-peach-border/80 bg-white-canvas text-ink'
         }`}
       >
         <Container className="flex h-16 items-center justify-between lg:h-20">
           <Link
-            href="/#act-arrival"
-            className="group flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-forest"
+            href="/"
+            className="group flex items-center gap-3 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-brand focus-visible:ring-offset-2 focus-visible:ring-offset-white-canvas"
           >
-            <span className="font-display text-2xl font-semibold leading-none tracking-tight text-ivory transition-colors group-hover:text-gold">
-              {RESTAURANT_PROFILE.name}
-            </span>
-            <span className="mt-1 font-tamil text-[11px] leading-none tracking-wide text-gold">
-              {RESTAURANT_PROFILE.tamilName} · {RESTAURANT_PROFILE.tagline}
-            </span>
+            <div className="overflow-hidden rounded-sm border border-peach-accent/70 bg-red-brand p-0.5 shadow-sm transition-transform duration-300 group-hover:scale-[1.03]">
+              <Image
+                src={RESTAURANT_PROFILE.logoSrc}
+                alt={`${RESTAURANT_PROFILE.name} emblem`}
+                width={42}
+                height={42}
+                className="h-9 w-9 rounded-[2px] object-cover lg:h-10 lg:w-10"
+              />
+            </div>
+            <div className="flex flex-col">
+              <span className="font-display text-xl font-semibold leading-none tracking-tight text-red-brand transition-colors group-hover:text-red-hover sm:text-2xl">
+                {RESTAURANT_PROFILE.name}
+              </span>
+              <span className="mt-1 font-tamil text-[11px] font-medium leading-none tracking-wide text-ink-muted">
+                {RESTAURANT_PROFILE.tamilName} · {RESTAURANT_PROFILE.tagline}
+              </span>
+            </div>
           </Link>
 
-          <nav aria-label="Primary" className="hidden items-center gap-8 lg:flex">
-            <ul className="flex items-center gap-7">
+          <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
+            <ul className="flex items-center gap-6">
               {PRIMARY_NAV_LINKS.map((link) => {
-                const sectionId = link.href.replace('/#', '');
-                const isActive = activeSection === sectionId;
+                const isActive =
+                  link.href === '/'
+                    ? pathname === '/'
+                    : pathname.startsWith(link.href);
                 return (
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className={`relative py-1 font-sans text-sm font-medium tracking-[0.04em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
+                      aria-current={isActive ? 'page' : undefined}
+                      className={`relative inline-flex min-h-[44px] items-center font-sans text-sm font-medium tracking-[0.01em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-brand focus-visible:ring-offset-2 focus-visible:ring-offset-white-canvas ${
                         isActive
-                          ? 'text-gold after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-full after:bg-gold'
-                          : 'text-ivory/90 hover:text-gold'
+                          ? 'text-red-brand after:absolute after:bottom-2 after:left-0 after:h-[2px] after:w-full after:bg-red-brand'
+                          : 'text-ink/85 hover:text-red-brand'
                       }`}
                     >
                       {link.label}
@@ -112,7 +87,7 @@ export function Header() {
 
             <Button
               type="button"
-              variant="gold"
+              variant="primary"
               size="md"
               onClick={() => openReservation('garden-lawn')}
             >
@@ -124,7 +99,7 @@ export function Header() {
             <button
               type="button"
               onClick={() => openReservation('garden-lawn')}
-              className="inline-flex min-h-[44px] items-center rounded-sm bg-gold px-3.5 py-2 font-sans text-xs font-semibold tracking-wide text-forest-deep transition-colors hover:bg-gold-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ivory"
+              className="inline-flex min-h-[44px] cursor-pointer items-center rounded-sm bg-red-brand px-3.5 py-2 font-sans text-xs font-semibold text-ivory transition-colors hover:bg-red-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-brand focus-visible:ring-offset-2 focus-visible:ring-offset-white-canvas"
             >
               Reserve
             </button>
@@ -134,23 +109,13 @@ export function Header() {
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation-drawer"
               aria-label="Open navigation menu"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-sm text-ivory transition-colors hover:bg-ivory/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-sm border border-peach-border bg-peach-soft px-3 text-xs font-medium text-ink transition-colors hover:bg-peach-warm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-brand focus-visible:ring-offset-2 focus-visible:ring-offset-white-canvas"
             >
-              <Menu className="h-6 w-6" aria-hidden="true" />
+              <Menu className="h-4 w-4 text-red-brand" aria-hidden="true" />
+              <span>Menu</span>
             </button>
           </div>
         </Container>
-
-        {/* Understated Scroll Progress Indicator */}
-        <div
-          aria-hidden="true"
-          className="h-[2px] w-full bg-transparent"
-        >
-          <div
-            className="h-full origin-left bg-gold transition-transform duration-75"
-            style={{ transform: `scaleX(${scrollRatio.toFixed(4)})` }}
-          />
-        </div>
       </header>
 
       <MobileNav
@@ -158,7 +123,7 @@ export function Header() {
         onClose={() => setMobileOpen(false)}
         onReserve={() => openReservation('garden-lawn')}
         links={PRIMARY_NAV_LINKS}
-        activeSection={activeSection}
+        pathname={pathname}
       />
     </>
   );

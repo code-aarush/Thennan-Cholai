@@ -6,6 +6,7 @@ import {
   ChevronLeft,
   ChevronRight,
   ExternalLink,
+  Images,
   Play,
   X,
 } from 'lucide-react';
@@ -13,8 +14,12 @@ import { MEDIA_ASSETS } from '@/data/media';
 import type { MediaAsset } from '@/types';
 import { Container } from '@/components/ui/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
+import { Button } from '@/components/ui/Button';
 
 const VIDEO_REELS = MEDIA_ASSETS.filter((asset) => asset.kind === 'video');
+const PHOTO_HIGHLIGHTS = MEDIA_ASSETS.filter((asset) =>
+  ['lawn-golden-hour', 'group-tent-dining', 'night-entrance'].includes(asset.id)
+);
 
 export function FireGallerySection() {
   const trackRef = useRef<HTMLDivElement>(null);
@@ -70,38 +75,44 @@ export function FireGallerySection() {
   return (
     <section
       id="act-fire"
-      aria-label="The Fire — Restaurant Reels & Atmosphere"
-      className="bg-sand py-16 md:py-24"
+      aria-label="Reels and Photography"
+      className="border-b border-peach-border bg-peach-soft py-16 md:py-24"
     >
       <Container>
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <SectionHeading
-            eyebrow="Act 04 · The Fire & Motion"
-            title="Captured Evenings & Kitchen Craft"
-            description="Drag or swipe through official 9:16 restaurant reels. Videos load only when you choose to play."
+            tamilLabel="மாலைக் காட்சிகள்"
+            eyebrow="Reels & Atmosphere · @thennancholai"
+            title="Evenings, Kitchen Flame & Lawn Views"
+            description="Drag or swipe through our 9:16 video reels (loaded only when played), or open the full photography gallery."
           />
 
-          <div className="hidden items-center gap-2 sm:flex">
-            <button
-              type="button"
-              onClick={() => scrollTrackBy(-320)}
-              aria-label="Scroll reels left"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-sm border border-forest/30 text-forest transition-colors hover:bg-forest hover:text-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burgundy"
-            >
-              <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollTrackBy(320)}
-              aria-label="Scroll reels right"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-sm border border-forest/30 text-forest transition-colors hover:bg-forest hover:text-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burgundy"
-            >
-              <ChevronRight className="h-5 w-5" aria-hidden="true" />
-            </button>
+          <div className="flex items-center gap-3">
+            <div className="hidden items-center gap-2 sm:flex lg:hidden">
+              <button
+                type="button"
+                onClick={() => scrollTrackBy(-320)}
+                aria-label="Scroll reels left"
+                className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-sm border border-red-brand/40 text-red-brand transition-colors hover:bg-red-brand hover:text-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-brand"
+              >
+                <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollTrackBy(320)}
+                aria-label="Scroll reels right"
+                className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-sm border border-red-brand/40 text-red-brand transition-colors hover:bg-red-brand hover:text-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-brand"
+              >
+                <ChevronRight className="h-5 w-5" aria-hidden="true" />
+              </button>
+            </div>
+            <Button href="/gallery" variant="outline" size="md">
+              <Images className="h-4 w-4" aria-hidden="true" />
+              Open Full Gallery
+            </Button>
           </div>
         </div>
 
-        {/* Draggable (desktop) & Swipeable (mobile) 9:16 Reel Track */}
         <div
           ref={trackRef}
           onPointerDown={handlePointerDown}
@@ -123,7 +134,7 @@ export function FireGallerySection() {
                   if (!dragState.current.moved) setActiveReel(reel);
                 }}
                 aria-label={`Play reel: ${reel.title} (${reel.durationSeconds}s)`}
-                className="relative block aspect-[9/16] w-full overflow-hidden rounded-lg border border-sand-border bg-forest-deep text-left transition-transform duration-300 ease-out hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burgundy"
+                className="peach-sheen-card relative block aspect-[9/16] w-full cursor-pointer overflow-hidden rounded-sm border border-peach-border bg-red-deep text-left shadow-sm transition-transform duration-300 ease-out hover:-translate-y-1 hover:border-red-brand/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-brand"
               >
                 {reel.posterSrc ? (
                   <Image
@@ -137,16 +148,19 @@ export function FireGallerySection() {
 
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-forest-deep/90 via-forest-deep/15 to-transparent"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-red-deep/92 via-red-deep/20 to-transparent"
                 />
 
-                <div className="absolute top-3 left-3 rounded-sm bg-forest-deep/75 px-2 py-0.5 font-sans text-[11px] font-semibold tracking-wider text-gold backdrop-blur-xs">
+                <div className="absolute top-3 left-3 rounded-sm border border-peach-glow/35 bg-red-deep/90 px-2.5 py-0.5 font-sans text-xs font-semibold tabular-nums text-peach-glow">
                   0{idx + 1} · {reel.durationSeconds}s
                 </div>
 
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <span className="inline-flex h-14 w-14 items-center justify-center rounded-full border border-gold/60 bg-forest-deep/80 text-ivory transition-transform duration-200 group-hover:scale-110 group-hover:bg-gold group-hover:text-forest-deep">
-                    <Play className="ml-0.5 h-6 w-6 fill-current" aria-hidden="true" />
+                  <span className="inline-flex h-14 w-14 items-center justify-center rounded-full border border-peach-glow/70 bg-red-brand/90 text-ivory transition-transform duration-200 group-hover:scale-110 group-hover:bg-peach-accent group-hover:text-ink">
+                    <Play
+                      className="ml-0.5 h-6 w-6 fill-current"
+                      aria-hidden="true"
+                    />
                   </span>
                 </div>
 
@@ -155,7 +169,7 @@ export function FireGallerySection() {
                     {reel.title}
                   </h3>
                   {reel.creatorHandle ? (
-                    <p className="mt-0.5 font-sans text-xs text-gold">
+                    <p className="mt-0.5 font-sans text-xs text-peach-glow">
                       {reel.creatorHandle}
                     </p>
                   ) : null}
@@ -164,21 +178,42 @@ export function FireGallerySection() {
             </article>
           ))}
         </div>
+
+        <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+          {PHOTO_HIGHLIGHTS.map((photo) => (
+            <figure
+              key={photo.id}
+              className="group overflow-hidden rounded-sm border border-peach-border bg-white-canvas transition-colors hover:border-red-brand/45"
+            >
+              <div className="relative aspect-[3/2] w-full bg-red-deep">
+                <Image
+                  src={photo.src}
+                  alt={photo.alt}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 400px"
+                  className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+              </div>
+              <figcaption className="px-4 py-3 font-medium text-ink">
+                {photo.title}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
       </Container>
 
-      {/* Focused 9:16 Video Lightbox Modal */}
       {activeReel ? (
         <div
           role="dialog"
           aria-modal="true"
           aria-labelledby="video-lightbox-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-forest-deep/92 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center overscroll-contain bg-red-deep/92 p-4"
           onClick={(e) => {
             if (e.target === e.currentTarget) setActiveReel(null);
           }}
         >
-          <div className="relative flex w-full max-w-sm flex-col overflow-hidden rounded-lg border border-gold/35 bg-forest-deep text-ivory shadow-2xl">
-            <div className="flex items-center justify-between border-b border-gold/20 px-4 py-3">
+          <div className="relative flex w-full max-w-sm flex-col overflow-hidden rounded-sm border border-peach-glow/40 bg-red-deep text-ivory shadow-2xl">
+            <div className="flex items-center justify-between border-b border-peach-glow/20 bg-red-brand px-4 py-3">
               <div>
                 <h3
                   id="video-lightbox-title"
@@ -187,7 +222,9 @@ export function FireGallerySection() {
                   {activeReel.title}
                 </h3>
                 {activeReel.creatorHandle ? (
-                  <p className="text-xs text-gold">{activeReel.creatorHandle}</p>
+                  <p className="text-xs text-peach-glow">
+                    {activeReel.creatorHandle}
+                  </p>
                 ) : null}
               </div>
               <button
@@ -195,7 +232,7 @@ export function FireGallerySection() {
                 type="button"
                 onClick={() => setActiveReel(null)}
                 aria-label="Close video player"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-sm text-ivory transition-colors hover:bg-ivory/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-sm text-peach-glow transition-colors hover:bg-peach-glow/12 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-peach-glow"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -215,13 +252,13 @@ export function FireGallerySection() {
             </div>
 
             {activeReel.instagramUrl ? (
-              <div className="flex items-center justify-between border-t border-gold/20 px-4 py-2.5 text-xs text-ivory-muted">
-                <span>Official Instagram Reel</span>
+              <div className="flex items-center justify-between border-t border-peach-glow/20 px-4 py-2.5 text-xs text-peach-muted">
+                <span>Instagram Reel</span>
                 <a
                   href={activeReel.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-gold hover:underline"
+                  className="inline-flex min-h-[36px] items-center gap-1 text-peach-glow hover:underline"
                 >
                   Open on Instagram
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -234,4 +271,3 @@ export function FireGallerySection() {
     </section>
   );
 }
-

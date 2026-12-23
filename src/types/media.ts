@@ -15,7 +15,6 @@ export interface MediaAsset {
   width: number;
   height: number;
   aspectRatio: string;
-  /** Duration in seconds for video reels; null for images */
   durationSeconds: number | null;
   posterSrc?: string;
   creatorHandle?: string;
@@ -30,3 +29,12 @@ export interface GalleryItem {
   featuredOnHome: boolean;
 }
 
+export interface YoutubeFeature {
+  id: string;
+  videoId: string;
+  title: string;
+  channel: string;
+  durationLabel: string;
+  publishedDate: string;
+  url: string;
+}

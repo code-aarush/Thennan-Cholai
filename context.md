@@ -1,107 +1,55 @@
 # Project Context — Thennan Cholai (தென்னஞ்சோலை)
 
-> **Canonical Project Memory:** Read this document before undertaking any significant work. Every fact is explicitly tagged as **CONFIRMED**, **PROPOSED**, **UNKNOWN**, or **PENDING CLIENT INPUT**.
+> **Canonical Project Memory:** Read this document before undertaking any significant work. Every fact is explicitly tagged as **CONFIRMED**, **PROPOSED**, or **VERIFY WITH CLIENT**.
 
 ---
 
 ## 1. Project Identity
-- **Business Name:** Thennan Cholai (**CONFIRMED**)
+- **Business Name:** Thennan Cholai (**CONFIRMED** — storefront, Google Maps, District) / *ThennanCholai Kitchen* (Swiggy listing)
 - **Tamil Branding:** தென்னஞ்சோலை (**CONFIRMED**)
-- **Tagline:** Suvaiyin Sorgam (**CONFIRMED**)
-- **Category:** Restaurant — Vegetarian & Non-Vegetarian Dining (**CONFIRMED**)
-- **City / Region:** Coimbatore, Tamil Nadu (observed in `Thennan_Cholai_Media/Source.txt` and `Gallery.html` — **CONFIRMED** as observed location context; exact street address **PENDING CLIENT INPUT**)
-- **Google Maps Place ID:** `ChIJUY8mFQD3qDsRn8zwotZ7H-k` (from `Thennan_Cholai_Media/Source.txt` — **CONFIRMED** as observed reference; client verification recommended)
-- **Official Instagram Handle (observed in reels):** `@thennancholai` (**CONFIRMED** as observed in `Gallery.html`)
+- **Tagline:** Suvaiyin Sorgam (`சுவையின் சொர்கம்`) (**CONFIRMED**)
+- **Legal Entity:** Thennancholai Hotel Private Limited, CIN `U56104TZ2025PTC034660`, incorporated 08 May 2025, RoC Coimbatore (**CONFIRMED** — public corporate registry)
+- **Directors:** Gopal Karthik, Ramalingaappasamy Vijayraj, Akshya Ramesh Abinaya (**CONFIRMED** — Tofler registry)
+- **Category:** South Indian & Kongunadu Dining — Vegetarian & Non-Vegetarian (**CONFIRMED**)
+- **Full Street Address:** No. 6, Oor Gounder Thottam, Velappanaickanpudur, Saravanampatti to Thudiyalur Road, Chinnavedampatti (Ward 42), Coimbatore, Tamil Nadu (**CONFIRMED** — District, Swiggy, Google Maps, RoC)
+- **Landmark & Plus Code:** Chinnamettupalayam Pirivu · `3XMF+93 Coimbatore, Tamil Nadu` (**CONFIRMED** — Google Maps)
+- **PIN Code:** `641049` (Swiggy Dineout & RoC) / `641029` (Google Maps & Justdial) (**VERIFY WITH CLIENT**)
+- **Coordinates:** `11.0834743, 76.9726566` (Google Maps) (**CONFIRMED**)
+- **Google Maps Place ID:** `ChIJUY8mFQD3qDsRn8zwotZ7H-k` (**CONFIRMED**)
+- **Phone / Booking Desk:** `+91 93637 72939` (`093637 72939`) (**CONFIRMED** — Google Maps, Swiggy Dineout, District)
+- **Operating Hours:** `11:00 AM – 11:00 PM` daily (Google Maps & Swiggy; Happy Hours `7:00 PM – 10:30 PM`; District shows `12:30 PM – 10:30 PM`) (**CONFIRMED** — verify holiday timings with client)
+- **Average Cost for Two:** `₹500 – ₹600` (District `₹500` / Swiggy `₹600`) (**CONFIRMED**)
+- **Official Instagram Handle:** `@thennancholai` (**CONFIRMED**)
 
-## 2. Business Background
-Thennan Cholai is a Coimbatore restaurant offering traditional South Indian meals alongside non-vegetarian specialties, fresh juices, and desserts. Its physical setting is a key differentiator:
-- Outdoor garden dining surrounded by tropical landscaping and coconut trees (**CONFIRMED**)
-- Private tent-style dining areas on a lawn (**CONFIRMED**)
-- Warmly illuminated evening and night-time dining ambience (**CONFIRMED**)
+## 2. Business Background, Facilities & Public Sentiment
+Thennan Cholai is an open-air coconut-grove dining restaurant in Chinnavedampatti, Coimbatore, offering South Indian, Kongunadu/Nallampatti village-style, Indian, North Indian, Indo-Chinese, and Kerala dishes:
+- **Seating:** Open-air coconut-grove lawn, illuminated private tent pavilions with bamboo side screens, group tents (8+ guests), and covered veranda seating (**CONFIRMED**).
+- **Facilities:** Free ample parking lot, wheelchair-accessible entrance & seating, kids' lawn ride-on toys, clearly labelled vegetarian options, quiet family-friendly atmosphere, and an outdoor projection screen wall used for private/community gatherings (**CONFIRMED** — Google Maps & official photography).
+- **Kitchen Quality Pledge (Printed on Menu):** `100% COLD-PRESSED CHEKKU OIL | NO ARTIFICIAL COLOURS | NO PRESERVATIVES` (**CONFIRMED** — Swiggy/District menu cards).
+- **Public Ratings:** `4.3 / 5` across `1,207` Google Maps reviews (`800` five-star); `4.0 / 5` across `26` ratings on District/Zomato (**CONFIRMED**).
 
-## 3. Project Objective
-This is a **DEMONSTRATION PROJECT** built to showcase our ability to craft a bespoke, high-end digital presence for Thennan Cholai and persuade the prospective client to commission the full production website (**CONFIRMED**).
+## 3. Website Scope & Architecture
+Static-first Next.js 16 (App Router) website built around six clean routes:
+1. **`/` (Homepage):** 5-act editorial story (*The Arrival*, *Enter the Grove*, *The Table*, *The Fire*, *The Invitation*).
+2. **`/menu` (Digital Menu):** Searchable, filterable full menu with verified INR prices across Soups, Veg/Non-Veg Starters, Egg Varieties, Tikka & Tandoor, Indian Breads, Gravy, Main Course, Fried Rice & Noodles, Desserts & Coolers, and Signage/Local Favorites.
+3. **`/reserve` (Table & Tent Reservations):** Interactive seating zone selector + validated booking request with WhatsApp (`wa.me/919363772939`), clipboard copy, direct call, and optional static form webhook dispatch.
+4. **`/inquiries` (Business, Private Events & Catering Inquiries):** Structured forms for private/corporate lawn events (with outdoor projector capability), catering/bulk orders, and group bookings.
+5. **`/gallery` (Photography & Video Reels):** Filterable photo gallery with keyboard lightbox, `9:16` MP4 reels (`preload="none"`), and verified YouTube creator links.
+6. **`/contact` (Location, Hours & General Inquiries):** Full Chinnavedampatti address, directions, verified reviews summary, parking/accessibility details, and general inquiry form.
 
-## 4. Target Audience
-- **Primary (Client Pitch):** Thennan Cholai owners / decision-makers evaluating our agency's craft and hospitality UX sensibility.
-- **Secondary (End-User Simulation):** Families, groups, and food enthusiasts in Coimbatore seeking outdoor/tent dining, traditional banana-leaf meals, and non-vegetarian South Indian dishes.
+## 4. Brand Identity & Design System
+- **Official Brand Logo:** `public/media/brand/logo.webp` (Two coconut palms + "Thennan Cholai / SUVAIYIN SORGAM" inside a traditional Tamil Sikku Kolam dotted loop border on `#80210D` terracotta red).
+- **White, Peach & Temple Red Heritage Palette (WCAG AA Verified):**
+  - Sacred Ivory White: `#FFFDF9`
+  - Sunlit Peach Surfaces & Accents: Soft Peach `#FDF1E6`, Warm Peach `#F8DEC7`, Peach Border `#E5C2A4`, Cream Peach `#FFE8C2`, Saffron Peach `#EA9044`
+  - Temple Kavi Red (from `logo.jpg`): `#80210D` (hover `#661909`, deep `#4D1106`)
+  - Roasted Teakwood Ink: `#2A140E`, Muted Cinnamon `#6B4236`
+  - Vegetarian Badge: `#276238`
+- **Typography:** `Cormorant Garamond` (Display), `Noto Serif Tamil` (Tamil heritage script), `Plus Jakarta Sans` (UI & body).
+- **Anti-Slop Dials:** `ENERGY 3 / RHYTHM 3 / MOTION 3` (`miqdadbadjuber/anti-slop`, `frontend-design`, and `web-design-guidelines` compliant).
 
-## 5. Website Feature Scope (Demo)
-The eventual demo website will showcase four principal capabilities (**PROPOSED**):
-1. **Digital Menu:** Categorised showcase highlighting confirmed dishes (`Meals`, `Biryani`, `Nallampatti Naatukozhi`, `Mutton Chukka`, `Fresh Juice`, `Falooda`, `Dragon Chicken`, `Elaneer Payasam`, `Betel Drink`) with clear `Vegetarian` / `Non-Vegetarian` / `Beverage & Dessert` indicators and honest `Price on Request` / `Pending Client Pricing` labels where prices are unknown.
-2. **Table Reservation Interface:** Interactive, simulated booking request UI (date, time, party size, dining zone preference such as Garden Lawn vs. Private Tent) with clear demonstration-mode notice (no real backend persistence).
-3. **Photography & Video Gallery:** Curated showcase of genuine client photography and vertical 9:16 restaurant reels (`01-restaurant-tour.mp4`, `02-dragon-chicken.mp4`, `03-elaneer-payasam.mp4`, `04-betel-drink.mp4`).
-4. **Location & Contact Information:** Coimbatore context, Google Maps link/directions placeholder, and structured slots for phone, WhatsApp, and operating hours.
-
-## 6. Brand Identity & Proposed Visual Direction
-- **Creative Direction:** *Premium Rustic South Indian Dining* (**PROPOSED**)
-- **Colour Palette (PROPOSED — provisional, not confirmed brand guidelines):**
-  - Deep Forest Green (`#18362B`)
-  - Cream / Warm Parchment (`#F9F6ED`)
-  - Warm Sand / Beige (`#EFE9D8`)
-  - Muted Burgundy Accent (`#7A2E3A`)
-  - Warm Golden Lighting (`#C89B54`)
-  - Charcoal Typography (`#1F2421`)
-- **Typography (PROPOSED):** Editorial serif display headings paired with a clean humanist sans-serif body font.
-- **Anti-Patterns to Avoid:** Generic restaurant templates, heavy gradients, unnecessary glassmorphism, overly rounded dashboard cards, AI-generated or generic stock food photography.
-
-## 7. Actual Client Media Inventory Summary
-All 13 expected photographs and 4 expected videos are present in `Thennan_Cholai_Media/` (**CONFIRMED**):
-- `Originals/` (8 full-res `.jpg` photos, 1518×1365 to 5120×3635)
-- `Web/` (8 web-optimised `.webp` counterparts of the 8 originals, 1200×1600 to 1920×1440)
-- `Stills/` (5 vertical 9:16 `.jpg` frames extracted from Instagram reels — note: stored as `.jpg`, not `.webp`)
-- `Videos/` (4 vertical 9:16 `.mp4` Instagram reels, 17.81s to 35.99s)
-- **Important Legal/Rights Note:** `Source.txt` and `Gallery.html` state that photographer and music permissions must be confirmed with the client before public production launch (**PENDING CLIENT INPUT**).
-
-See `docs/ASSET_INVENTORY.md` for complete dimensions, file sizes, aspect ratios, and placement recommendations.
-
-## 8. Confirmed Business Information
-- Business name: **Thennan Cholai** (`தென்னஞ்சோலை`)
-- Tagline: **Suvaiyin Sorgam**
-- Offering: Vegetarian and non-vegetarian dining
-- Physical environment: Outdoor garden dining, private tent-style dining, coconut palms, illuminated evening/night ambience
-- Signage-advertised items: `Meals`, `Biryani`, `Nallampatti Naatukozhi`, `Mutton Chukka`, `Fresh Juice`, `Falooda`
-- Reel-featured items: `Dragon Chicken`, `Elaneer Payasam`, `Betel Drink` (after-dinner refreshment)
-
-## 9. Unknown or Unverified Information (PENDING CLIENT INPUT)
-- Complete menu, item descriptions, and prices (**UNKNOWN**)
-- Exact street address & landmarks (**UNKNOWN**)
-- Phone number & WhatsApp booking number (**UNKNOWN**)
-- Operating hours & peak/weekend dining policies (**UNKNOWN**)
-- Private tent reservation rules, capacity, and minimum spend (**UNKNOWN**)
-- Official approved logo vector/file (**UNKNOWN**)
-- Photographer/reel copyright & music licensing clearance (**PENDING CLIENT INPUT**)
-
-## 10. Technical Stack & Architectural Decisions
-- **Framework:** Next.js (App Router) with React & TypeScript (**CONFIRMED** — initialised)
-- **Styling:** Tailwind CSS v4 (**CONFIRMED** — initialised)
-- **Icons:** `lucide-react` (**CONFIRMED**)
-- **Package Manager:** `npm` (**CONFIRMED**)
-- **Motion:** Native CSS transitions by default; Framer Motion deferred unless justified (**PROPOSED**)
-- **Data Layer:** Static TypeScript modules under `src/data/` with strict interfaces in `src/types/` (**PROPOSED**)
-
-## 11. Project Constraints
-- Frontend-only demonstration; **no** database, authentication, payment gateway, online ordering, or admin dashboard.
-- Original files in `Thennan_Cholai_Media/` must remain untouched.
-- Zero fabricated business data (no fake prices, reviews, ratings, or contact numbers).
-
-## 12. Demo vs. Production Distinctions
-| Capability | Demonstration Scope | Production Scope (Future) |
-| :--- | :--- | :--- |
-| Menu & Pricing | Curated observed items + client-pending pricing labels | Full verified menu, prices, dietary tags, seasonal specials |
-| Table Reservations | Interactive simulated form with confirmation preview | Live availability, WhatsApp/SMS/POS integration |
-| Media Gallery | Local optimised copies of supplied media | Client-approved & licensed media + CDN/video streaming |
-| Contact & Map | Coimbatore reference + structured placeholders | Verified address, click-to-call, WhatsApp deep-links, embedded map |
-
-## 13. Current Development Status
-- **Phase 0 (Repository & Project Foundation):** **Completed** — Next.js TypeScript + Tailwind CSS project initialised, media audited, project documentation and `.agents/rules/` established.
-- **Phase 1 (Requirements & Data Foundation):** **Completed** — `src/types/` and `src/data/` created; 17 optimised media files copied to `public/media/`.
-- **Phase 2 (Design System & Shared Shell):** **Completed** — Design specs, Tailwind 4 tokens, fonts (`Cormorant Garamond`, `Plus Jakarta Sans`, `Noto Sans Tamil`), UI primitives (`Container`, `Button`, `SectionHeading`, `Badge`, `Reveal`, `DemoWatermark`), and layout shell (`Header`, `MobileNav`, `Footer`) implemented.
-- **Phase 3 (Homepage — Enter the Grove):** **Completed** — Full 5-act interactive homepage implemented (`HeroArrivalSection`, `GroveJourneySection` with pinned GSAP ScrollTrigger & `DemoWatermark`, `SpatialTableSection` with 3D tilt & dish detail modal, `FireGallerySection` with draggable/swipeable 9:16 reels & video lightbox, and `InvitationSection` with `ReservationModal` & Coimbatore location preview).
-- **Collaboration Setup:** `CONTRIBUTING.md`, `docs/TEAM_ONBOARDING.md`, and `.github/PULL_REQUEST_TEMPLATE.md` prepared for private GitHub collaboration (`https://github.com/code-aarush/Thennan-Cholai.git`, branch `main`).
-- **Phases 4–9:** Standalone subpages (`/menu`, `/reserve`, `/gallery`, `/contact`) and final client deployment remain pending.
-
-## 14. Next Development Milestones
-1. Implement Phase 3 (10-section Homepage) following `docs/HOMEPAGE_DESIGN_SPEC.md` and `docs/COMPONENT_SPEC.md`.
-2. Implement Phase 4–7 (`/menu`, `/reserve`, `/gallery`, `/contact`).
-
+## 5. Pending Client Verification Items
+- Confirm preferred postal PIN (`641049` vs. `641029`) and whether to list a direct contact email address.
+- Confirm whether to display the associated **Ribu Social Welfare Club** bar menu on the main family-dining site (kept off the public menu by default).
+- Confirm photographer/music licensing clearance for the 4 Instagram reels before public production launch.
+- Optional: provide a Formspree/Web3Forms endpoint (`NEXT_PUBLIC_INQUIRY_ENDPOINT`) if email webhook notifications are desired alongside WhatsApp dispatch.

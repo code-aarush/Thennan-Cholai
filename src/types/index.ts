@@ -1,4 +1,8 @@
-export type { NavLink, RestaurantProfile } from './restaurant';
+export type {
+  NavLink,
+  PlatformRating,
+  RestaurantProfile,
+} from './restaurant';
 export type {
   DietaryType,
   MenuCategory,
@@ -11,5 +15,12 @@ export type {
   GalleryItem,
   MediaAsset,
   MediaAssetKind,
+  YoutubeFeature,
 } from './media';
-
+export type {
+  BusinessInquiryPayload,
+  BusinessInquiryType,
+  EndpointDispatchStatus,
+  ReservationPayload,
+  SeatingZone,
+} from './inquiry';

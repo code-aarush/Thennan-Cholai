@@ -7,9 +7,8 @@ import {
   useState,
   type ReactNode,
 } from 'react';
+import type { SeatingZone } from '@/types';
 import { ReservationModal } from '@/components/reservation/ReservationModal';
-
-export type SeatingZone = 'garden-lawn' | 'private-tent' | 'no-preference';
 
 interface ReservationContextValue {
   openReservation: (preferredZone?: SeatingZone) => void;
@@ -22,10 +21,13 @@ export function ReservationProvider({ children }: { children: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
   const [defaultZone, setDefaultZone] = useState<SeatingZone>('garden-lawn');
 
-  const openReservation = useCallback((preferredZone: SeatingZone = 'garden-lawn') => {
-    setDefaultZone(preferredZone);
-    setIsOpen(true);
-  }, []);
+  const openReservation = useCallback(
+    (preferredZone: SeatingZone = 'garden-lawn') => {
+      setDefaultZone(preferredZone);
+      setIsOpen(true);
+    },
+    []
+  );
 
   const closeReservation = useCallback(() => {
     setIsOpen(false);
@@ -50,4 +52,3 @@ export function useReservation(): ReservationContextValue {
   }
   return ctx;
 }
-
