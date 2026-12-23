@@ -2,20 +2,75 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { Expand, Flame, Leaf, ShieldCheck, Utensils, X } from 'lucide-react';
-import { MENU_CATEGORIES, MENU_ITEMS } from '@/data/menu';
-import { RESTAURANT_PROFILE } from '@/data/restaurant';
+import { Expand, Flame, Leaf, Sparkles, X } from 'lucide-react';
 import { usePointerParallax } from '@/hooks/usePointerParallax';
 import { Container } from '@/components/ui/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
-import { KolamFrame } from '@/components/ui/KolamFrame';
-import { KolamDivider } from '@/components/ui/KolamDivider';
 
-const HOME_SPOTLIGHTS = MENU_ITEMS.filter(
-  (item) => item.featuredOnHome && item.imageSrc
-);
+interface SpatialSpotlight {
+  id: string;
+  title: string;
+  badge: string;
+  badgeVariant: 'veg' | 'non-veg' | 'gold';
+  sourceNote: string;
+  observedItems: readonly string[];
+  imageSrc: string;
+  imageAlt: string;
+  summary: string;
+}
+
+const SPOTLIGHTS: readonly SpatialSpotlight[] = [
+  {
+    id: 'banana-leaf-meals',
+    title: 'Traditional Banana Leaf Meals',
+    badge: 'Vegetarian · Signage',
+    badgeVariant: 'veg',
+    sourceNote: 'Observed on restaurant signage & photography',
+    observedItems: ['Meals'],
+    imageSrc: '/media/photos/02-banana-leaf-meal.webp',
+    imageAlt: 'Traditional South Indian meal served on a fresh banana leaf',
+    summary:
+      'Classic South Indian banana-leaf dining served in the open-air garden setting.',
+  },
+  {
+    id: 'dragon-chicken',
+    title: 'Dragon Chicken',
+    badge: 'Non-Veg · Official Reel',
+    badgeVariant: 'non-veg',
+    sourceNote: 'Featured in @thennancholai kitchen reel',
+    observedItems: ['Dragon Chicken'],
+    imageSrc: '/media/stills/dragon-chicken.jpg',
+    imageAlt: 'Dragon Chicken prepared in the Thennan Cholai kitchen',
+    summary:
+      'Signature wok-tossed non-vegetarian specialty showcased in the restaurant’s official reel.',
+  },
+  {
+    id: 'curries-naatukozhi',
+    title: 'House Curries & Nallampatti Naatukozhi',
+    badge: 'Non-Veg · Signage',
+    badgeVariant: 'non-veg',
+    sourceNote: 'Observed on restaurant signage & gallery',
+    observedItems: ['Biryani', 'Nallampatti Naatukozhi', 'Mutton Chukka'],
+    imageSrc: '/media/photos/04-curry.webp',
+    imageAlt: 'South Indian house curry prepared at Thennan Cholai',
+    summary:
+      'Paired alongside Biryani and Mutton Chukka as part of the observed non-vegetarian offerings.',
+  },
+  {
+    id: 'evening-palms-refreshment',
+    title: 'Fresh Juice, Falooda & Betel Refreshment',
+    badge: 'Beverages & Desserts',
+    badgeVariant: 'gold',
+    sourceNote: 'Observed on signage & @thennancholai reels',
+    observedItems: ['Fresh Juice', 'Falooda', 'Elaneer Payasam', 'Betel Drink'],
+    imageSrc: '/media/stills/evening-refreshment.jpg',
+    imageAlt: 'Evening betel refreshment at Thennan Cholai',
+    summary:
+      'Includes Elaneer Payasam, Falooda, Fresh Juice, and after-dinner Betel Drink.',
+  },
+];
 
 export function SpatialTableSection() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -24,10 +79,7 @@ export function SpatialTableSection() {
   const closeDetailRef = useRef<HTMLButtonElement>(null);
   const pointer = usePointerParallax(frameRef, true);
 
-  const active = HOME_SPOTLIGHTS[activeIndex] ?? HOME_SPOTLIGHTS[0];
-  const categoryName =
-    MENU_CATEGORIES.find((cat) => cat.id === active?.categoryId)?.name ??
-    'House Specialty';
+  const active = SPOTLIGHTS[activeIndex] ?? SPOTLIGHTS[0];
 
   useEffect(() => {
     if (!detailOpen) return;
@@ -47,58 +99,39 @@ export function SpatialTableSection() {
     };
   }, [detailOpen]);
 
-  if (!active) return null;
-
   return (
     <section
       id="act-table"
-      aria-label="Signature Dishes"
-      className="border-y-2 border-peach-accent/45 bg-gradient-to-br from-red-deep via-red-brand to-red-deep py-16 text-ivory kolam-pulli-red md:py-24"
+      aria-label="The Table — Culinary Highlights"
+      className="bg-forest py-16 text-ivory md:py-24"
     >
       <Container>
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <SectionHeading
-            tamilLabel="செக்கு எண்ணெய் சமையல்"
-            eyebrow="From the Kitchen"
-            title="Kongu Specialties & Banana-Leaf Plates"
-            description={`${RESTAURANT_PROFILE.kitchenPledge}. Average dining budget ${RESTAURANT_PROFILE.costForTwo}.`}
+            eyebrow="Act 03 · The Table"
+            title="Signature Offerings & Spatial Dish Explorer"
+            description="Select an observed offering below to explore its presentation, or open full item details. INR pricing remains pending client confirmation."
             theme="dark"
           />
-          <div className="flex flex-wrap gap-3">
-            <Button
-              type="button"
-              variant="outline-light"
-              size="md"
-              onClick={() => setDetailOpen(true)}
-            >
-              <Expand className="h-4 w-4" aria-hidden="true" />
-              Inspect Dish
-            </Button>
-            <Button href="/menu" variant="peach" size="md" className="font-semibold">
-              <Utensils className="h-4 w-4" aria-hidden="true" />
-              Full Digital Menu
-            </Button>
-          </div>
+          <Button
+            type="button"
+            variant="outline-light"
+            size="md"
+            onClick={() => setDetailOpen(true)}
+          >
+            <Expand className="h-4 w-4" aria-hidden="true" />
+            Inspect Offering Details
+          </Button>
         </div>
 
-        {/* Verified Chekku Oil Heritage Pledge Seal */}
-        <div className="mt-8 flex flex-col gap-3 rounded-sm border border-peach-glow/30 bg-red-deep/75 px-4 py-3 text-sm sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-2.5 text-peach-glow">
-            <ShieldCheck className="h-5 w-5 shrink-0" aria-hidden="true" />
-            <span className="font-medium">{RESTAURANT_PROFILE.kitchenPledge}</span>
-          </div>
-          <span className="font-tamil text-xs text-peach-muted">
-            செயற்கை நிறமிகள் மற்றும் பாதுகாப்பான்கள் இல்லாத பாரம்பரிய சமையல்
-          </span>
-        </div>
-
-        <div className="mt-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="mt-12 grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
+          {/* Interactive Selector Column */}
           <div
             role="tablist"
-            aria-label="Featured dishes"
+            aria-label="Signature offerings"
             className="space-y-3 lg:col-span-5"
           >
-            {HOME_SPOTLIGHTS.map((item, idx) => {
+            {SPOTLIGHTS.map((item, idx) => {
               const isSelected = idx === activeIndex;
               return (
                 <button
@@ -107,160 +140,159 @@ export function SpatialTableSection() {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setActiveIndex(idx)}
-                  className={`min-h-[44px] w-full cursor-pointer rounded-sm border p-4 text-left transition-[background-color,border-color,transform] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-peach-glow ${
+                  className={`w-full rounded-md border p-4 text-left transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
                     isSelected
-                      ? 'border-l-4 border-peach-accent bg-red-deep text-ivory shadow-[0_10px_28px_rgba(42,20,14,0.35)]'
-                      : 'border-peach-glow/20 bg-red-deep/50 text-peach-muted hover:border-peach-glow/55 hover:bg-red-deep/80 hover:text-ivory'
+                      ? 'border-gold bg-forest-deep text-ivory'
+                      : 'border-ivory/15 bg-forest-deep/40 text-ivory-muted hover:border-gold/45 hover:text-ivory'
                   }`}
                 >
-                  <div className="flex items-baseline justify-between gap-3">
+                  <div className="flex items-center justify-between gap-3">
                     <span className="font-display text-xl font-medium sm:text-2xl">
-                      {item.name}
+                      {item.title}
                     </span>
-                    <span className="shrink-0 font-sans text-xs font-semibold tabular-nums text-peach-glow">
-                      {item.priceLabel ?? 'Counter Item'}
+                    <span
+                      className={`text-xs font-semibold uppercase tracking-[0.15em] ${
+                        isSelected ? 'text-gold' : 'text-ivory-muted/70'
+                      }`}
+                    >
+                      0{idx + 1}
                     </span>
                   </div>
-                  <p className="mt-1 text-xs text-peach-muted">
-                    {item.popularTag ?? item.dietary}
+                  <p className="mt-1.5 text-xs text-ivory-muted">
+                    {item.sourceNote}
                   </p>
                 </button>
               );
             })}
+
+            <p className="pt-2 text-xs leading-relaxed text-ivory-muted/80">
+              Demonstration Note: Only items confirmed on restaurant signage or
+              official reels are listed. Pricing is marked pending client input.
+            </p>
           </div>
 
+          {/* 3D Perspective Display Stage */}
           <div
             ref={frameRef}
             className="lg:col-span-7"
             style={{ perspective: '1200px' }}
           >
-            <KolamFrame tone="peach-on-red" className="rounded-sm bg-red-deep/75">
-              <button
-                type="button"
-                onClick={() => setDetailOpen(true)}
-                aria-label={`Inspect ${active.name}`}
-                className="peach-sheen-card group relative block w-full cursor-pointer overflow-hidden rounded-[2px] bg-red-deep text-left transition-transform duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-peach-glow"
-                style={{
-                  transform: `rotateX(${pointer.y * -2.6}deg) rotateY(${pointer.x * 3}deg)`,
-                }}
-              >
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-red-deep">
-                  {active.imageSrc ? (
-                    <Image
-                      key={active.imageSrc}
-                      src={active.imageSrc}
-                      alt={active.imageAlt ?? active.name}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 680px"
-                      className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
-                  ) : null}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-red-deep/92 via-red-deep/25 to-transparent"
-                  />
-                  <div className="absolute top-3 right-3 rounded-sm border border-peach-glow/45 bg-red-deep/90 px-3 py-1 font-sans text-xs font-semibold tabular-nums text-peach-glow">
-                    {active.priceLabel ?? 'House Special'}
-                  </div>
-                  <div className="absolute bottom-4 left-4 right-4 space-y-2 sm:bottom-6 sm:left-6 sm:right-6">
-                    <span className="inline-flex items-center gap-1.5 rounded-sm bg-white-canvas px-2.5 py-0.5 font-sans text-xs font-semibold text-ink">
-                      {active.dietary === 'veg' ? (
-                        <Leaf className="h-3.5 w-3.5 text-veg" aria-hidden="true" />
-                      ) : (
-                        <Flame className="h-3.5 w-3.5 text-red-brand" aria-hidden="true" />
-                      )}
-                      {categoryName}
-                    </span>
-                    <h3 className="font-display text-2xl font-medium text-ivory sm:text-3xl">
-                      {active.name}
-                    </h3>
-                    {active.description ? (
-                      <p className="max-w-lg text-sm text-peach-muted">
-                        {active.description}
-                      </p>
-                    ) : null}
-                  </div>
+            <button
+              type="button"
+              onClick={() => setDetailOpen(true)}
+              aria-label={`Inspect details for ${active.title}`}
+              className="group relative block w-full overflow-hidden rounded-lg border border-gold/30 bg-forest-deep p-3 text-left transition-transform duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:p-4"
+              style={{
+                transform: `rotateX(${pointer.y * -3}deg) rotateY(${pointer.x * 3.5}deg)`,
+              }}
+            >
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-md bg-forest-deep">
+                <Image
+                  key={active.imageSrc}
+                  src={active.imageSrc}
+                  alt={active.imageAlt}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 680px"
+                  className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-forest-deep/90 via-forest-deep/20 to-transparent"
+                />
+                <div className="absolute top-3 right-3 rounded-sm border border-gold/40 bg-forest-deep/80 px-2.5 py-1 font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-gold backdrop-blur-xs">
+                  Click for details
                 </div>
-              </button>
-            </KolamFrame>
+                <div className="absolute bottom-4 left-4 right-4 space-y-2 sm:bottom-6 sm:left-6 sm:right-6">
+                  <Badge variant={active.badgeVariant}>
+                    {active.badgeVariant === 'veg' ? (
+                      <Leaf className="h-3 w-3" aria-hidden="true" />
+                    ) : active.badgeVariant === 'non-veg' ? (
+                      <Flame className="h-3 w-3" aria-hidden="true" />
+                    ) : (
+                      <Sparkles className="h-3 w-3" aria-hidden="true" />
+                    )}
+                    {active.badge}
+                  </Badge>
+                  <h3 className="font-display text-2xl font-medium text-ivory sm:text-3xl">
+                    {active.title}
+                  </h3>
+                  <p className="max-w-lg text-sm text-ivory/90">
+                    {active.summary}
+                  </p>
+                </div>
+              </div>
+            </button>
           </div>
-        </div>
-
-        <div className="mt-12">
-          <KolamDivider variant="peach" />
         </div>
       </Container>
 
+      {/* Expandable Dish Detail Modal */}
       {detailOpen ? (
         <div
           role="dialog"
           aria-modal="true"
           aria-labelledby="dish-detail-title"
-          className="fixed inset-0 z-50 flex items-center justify-center overscroll-contain bg-red-deep/90 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-forest-deep/85 p-4 backdrop-blur-sm"
           onClick={(e) => {
             if (e.target === e.currentTarget) setDetailOpen(false);
           }}
         >
-          <div className="relative max-h-[90svh] w-full max-w-2xl overflow-y-auto rounded-sm border border-peach-border bg-white-canvas text-ink shadow-2xl">
+          <div className="relative max-h-[90svh] w-full max-w-2xl overflow-y-auto rounded-lg border border-gold/30 bg-cream text-charcoal shadow-2xl">
             <button
               ref={closeDetailRef}
               type="button"
               onClick={() => setDetailOpen(false)}
               aria-label="Close dish details"
-              className="absolute top-3 right-3 z-10 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-sm bg-red-brand text-ivory transition-colors hover:bg-red-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-peach-glow"
+              className="absolute top-3 right-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-sm bg-forest-deep/85 text-ivory transition-colors hover:bg-forest-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
 
-            {active.imageSrc ? (
-              <div className="relative aspect-[16/10] w-full bg-red-deep">
-                <Image
-                  src={active.imageSrc}
-                  alt={active.imageAlt ?? active.name}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 672px"
-                  className="object-cover"
-                />
-              </div>
-            ) : null}
+            <div className="relative aspect-[16/10] w-full bg-forest-deep">
+              <Image
+                src={active.imageSrc}
+                alt={active.imageAlt}
+                fill
+                sizes="(max-width: 768px) 100vw, 672px"
+                className="object-cover"
+              />
+            </div>
 
             <div className="space-y-4 p-6 sm:p-8">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <Badge
-                  variant={
-                    active.dietary === 'veg'
-                      ? 'veg'
-                      : active.dietary === 'non-veg'
-                        ? 'non-veg'
-                        : 'peach'
-                  }
-                >
-                  {categoryName}
-                </Badge>
-                <span className="font-sans text-base font-semibold tabular-nums text-red-brand">
-                  {active.priceLabel ?? 'Counter Pricing'}
-                </span>
-              </div>
+              <Badge variant={active.badgeVariant}>{active.badge}</Badge>
               <h3
                 id="dish-detail-title"
-                className="font-display text-3xl font-medium text-ink"
+                className="font-display text-3xl font-medium text-forest"
               >
-                {active.name}
+                {active.title}
               </h3>
-              {active.description ? (
-                <p className="text-sm leading-relaxed text-ink-muted">
-                  {active.description}
-                </p>
-              ) : null}
+              <p className="text-sm leading-relaxed text-muted">
+                {active.summary}
+              </p>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-peach-border pt-4">
-                <span className="text-xs text-ink-muted">
-                  {RESTAURANT_PROFILE.kitchenPledge}
-                </span>
-                <Button href="/menu" variant="primary" size="md">
-                  Browse Full Menu &amp; Inquiry List
-                </Button>
+              <div className="grid grid-cols-1 gap-3 border-y border-sand-border py-4 text-sm sm:grid-cols-2">
+                <div>
+                  <span className="block font-sans text-[11px] font-semibold uppercase tracking-[0.15em] text-burgundy">
+                    Observed Items
+                  </span>
+                  <span className="mt-1 block font-medium text-forest">
+                    {active.observedItems.join(' · ')}
+                  </span>
+                </div>
+                <div>
+                  <span className="block font-sans text-[11px] font-semibold uppercase tracking-[0.15em] text-burgundy">
+                    Pricing Status
+                  </span>
+                  <span className="mt-1 block text-muted">
+                    Pending Client Confirmation
+                  </span>
+                </div>
               </div>
+
+              <p className="text-xs text-muted">
+                Source: {active.sourceNote}. Detailed dish descriptions and INR
+                prices will be added once confirmed by Thennan Cholai.
+              </p>
             </div>
           </div>
         </div>

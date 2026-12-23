@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'react';
 
-type ButtonVariant = 'primary' | 'peach' | 'deep-red' | 'outline' | 'outline-light';
+type ButtonVariant = 'primary' | 'accent' | 'gold' | 'outline' | 'outline-light';
 type ButtonSize = 'md' | 'lg';
 
 interface BaseProps {
@@ -25,15 +25,15 @@ export type ButtonProps = LinkButtonProps | NativeButtonProps;
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    'bg-red-brand text-ivory hover:bg-red-hover focus-visible:ring-red-brand focus-visible:ring-offset-white-canvas',
-  peach:
-    'bg-peach-accent text-ink hover:bg-peach-warm focus-visible:ring-peach-glow focus-visible:ring-offset-red-brand',
-  'deep-red':
-    'bg-red-deep text-peach-glow hover:bg-ink focus-visible:ring-peach-glow focus-visible:ring-offset-white-canvas',
+    'bg-forest text-ivory hover:bg-forest-deep focus-visible:ring-gold',
+  accent:
+    'bg-burgundy text-ivory hover:bg-burgundy-hover focus-visible:ring-gold',
+  gold:
+    'bg-gold text-forest-deep hover:bg-gold-hover focus-visible:ring-ivory',
   outline:
-    'border border-red-brand/85 text-red-brand bg-transparent hover:bg-red-brand hover:text-ivory focus-visible:ring-red-brand focus-visible:ring-offset-white-canvas',
+    'border border-forest text-forest bg-transparent hover:bg-forest hover:text-ivory focus-visible:ring-burgundy',
   'outline-light':
-    'border border-peach-glow/80 text-peach-glow bg-transparent hover:bg-peach-glow/12 focus-visible:ring-peach-glow focus-visible:ring-offset-red-brand',
+    'border border-ivory/80 text-ivory bg-transparent hover:bg-ivory/10 focus-visible:ring-gold',
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
@@ -42,7 +42,7 @@ const SIZE_CLASSES: Record<ButtonSize, string> = {
 };
 
 const BASE_CLASSES =
-  'inline-flex cursor-pointer items-center justify-center gap-2 rounded-sm font-sans font-medium tracking-[0.01em] transition-[color,background-color,border-color,transform] duration-200 active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50';
+  'inline-flex items-center justify-center gap-2 rounded-sm font-sans font-medium tracking-[0.02em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50';
 
 export function Button(props: ButtonProps) {
   const {
@@ -57,19 +57,15 @@ export function Button(props: ButtonProps) {
 
   if (typeof props.href === 'string') {
     const { href, ...anchorProps } = rest as Omit<LinkButtonProps, keyof BaseProps>;
-    const isExternal =
-      href.startsWith('http://') ||
-      href.startsWith('https://') ||
-      href.startsWith('tel:') ||
-      href.startsWith('mailto:');
+    const isExternal = href.startsWith('http://') || href.startsWith('https://');
 
     if (isExternal) {
-      const openNewTab = href.startsWith('http://') || href.startsWith('https://');
       return (
         <a
           href={href}
           className={classes}
-          {...(openNewTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+          target="_blank"
+          rel="noopener noreferrer"
           {...anchorProps}
         >
           {children}
@@ -91,3 +87,4 @@ export function Button(props: ButtonProps) {
     </button>
   );
 }
+

@@ -1,96 +1,36 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Car, Tent, Trees, Users, Utensils } from 'lucide-react';
+import { Tent, Trees, Utensils } from 'lucide-react';
 import { RESTAURANT_PROFILE } from '@/data/restaurant';
-import type { SeatingZone } from '@/types';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { useReservation } from '@/components/reservation/ReservationContext';
 import { Container } from '@/components/ui/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
+import { DemoWatermark } from '@/components/ui/DemoWatermark';
 import { Button } from '@/components/ui/Button';
-import { KolamFrame } from '@/components/ui/KolamFrame';
-import { KolamDivider } from '@/components/ui/KolamDivider';
 
 gsap.registerPlugin(ScrollTrigger);
-
-interface CourtyardZoneDetail {
-  id: string;
-  label: string;
-  tamilLabel: string;
-  zone: SeatingZone;
-  ctaLabel: string;
-  summary: string;
-  notes: readonly string[];
-}
-
-const COURTYARD_ZONES: readonly CourtyardZoneDetail[] = [
-  {
-    id: 'tent',
-    label: 'Private 4-Seat Tents',
-    tamilLabel: 'தனியார் கூடார இருக்கைகள்',
-    zone: 'private-tent',
-    ctaLabel: 'Book a Private Tent',
-    summary:
-      'Individual canvas tents raised on stone plinths with bamboo blinds, ceiling fans, and banana-leaf table settings for families of 2 to 6 guests.',
-    notes: [
-      'Sheltered bamboo screens & overhead cooling fans',
-      'Fresh banana leaf and stainless steel tumbler service',
-      'Walkway lighting along the coconut-palm perimeter',
-    ],
-  },
-  {
-    id: 'lawn',
-    label: 'Open-Air Grove Lawn',
-    tamilLabel: 'தென்னந்தோப்பு திறந்தவெளி',
-    zone: 'garden-lawn',
-    ctaLabel: 'Reserve Open-Air Table',
-    summary:
-      'Breezy central lawn seating surrounded by coconut palms, family play space with kids ride-on toys, and sightlines toward the evening projection wall.',
-    notes: [
-      'Quiet open palm shade for lunch and breeze-cooled dinners',
-      'Adjacent kids play zone visible from family tables',
-      'Wheelchair-accessible pathway from the main reception veranda',
-    ],
-  },
-  {
-    id: 'group',
-    label: 'Group Pavilions (8+ Guests)',
-    tamilLabel: 'குழு விருந்து கூடாரம்',
-    zone: 'group-tent',
-    ctaLabel: 'Book a Group Pavilion',
-    summary:
-      'Double-table granite-top pavilions and connected lawn clusters built for extended families, birthday dinners, and visiting medical or corporate teams.',
-    notes: [
-      'Long granite tables accommodating 8 or more guests together',
-      'Free ample on-site parking for multiple cars and vans',
-      'Priority pre-set banana-leaf courses for larger bookings',
-    ],
-  },
-];
 
 export function GroveJourneySection() {
   const sectionRef = useRef<HTMLElement>(null);
   const pinWrapperRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
   const { openReservation } = useReservation();
-  const [selectedSpaceId, setSelectedSpaceId] = useState<string>('tent');
-
-  const activeSpace =
-    COURTYARD_ZONES.find((z) => z.id === selectedSpaceId) ?? COURTYARD_ZONES[0];
 
   useEffect(() => {
     const section = sectionRef.current;
     if (!section || reducedMotion) return;
 
     const ctx = gsap.context(() => {
+      // Scroll-triggered editorial intro & heading mask reveal
       gsap.from('[data-grove-intro]', {
-        y: 22,
+        y: 24,
         opacity: 0,
-        duration: 0.7,
+        duration: 0.75,
         stagger: 0.12,
         ease: 'power3.out',
         scrollTrigger: {
@@ -100,10 +40,25 @@ export function GroveJourneySection() {
         },
       });
 
-      gsap.from('[data-tent-primary]', {
-        y: 30,
+      gsap.from('[data-grove-pillar]', {
+        y: 16,
         opacity: 0,
-        duration: 0.8,
+        duration: 0.55,
+        stagger: 0.1,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: '[data-grove-pillars]',
+          start: 'top 85%',
+          once: true,
+        },
+      });
+
+      // Tent section spatial parallax
+      gsap.from('[data-tent-primary]', {
+        y: 36,
+        opacity: 0,
+        rotate: -1.5,
+        duration: 0.85,
         ease: 'power3.out',
         scrollTrigger: {
           trigger: '[data-tent-section]',
@@ -113,10 +68,11 @@ export function GroveJourneySection() {
       });
 
       gsap.from('[data-tent-secondary]', {
-        y: 44,
+        y: 52,
         opacity: 0,
-        duration: 0.85,
-        delay: 0.1,
+        rotate: 2,
+        duration: 0.9,
+        delay: 0.12,
         ease: 'power3.out',
         scrollTrigger: {
           trigger: '[data-tent-section]',
@@ -125,6 +81,7 @@ export function GroveJourneySection() {
         },
       });
 
+      // Pinned Desktop Storytelling: Daylight Grove -> Evening Palms
       const mm = gsap.matchMedia();
       mm.add('(min-width: 1024px)', () => {
         const pinEl = pinWrapperRef.current;
@@ -133,8 +90,8 @@ export function GroveJourneySection() {
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: pinEl,
-            start: 'top 14%',
-            end: '+=85%',
+            start: 'top 12%',
+            end: '+=90%',
             pin: true,
             scrub: 0.6,
           },
@@ -142,7 +99,7 @@ export function GroveJourneySection() {
 
         tl.fromTo(
           '[data-grove-frame]',
-          { scale: 0.94, rotateX: 3 },
+          { scale: 0.92, rotateX: 3.5 },
           { scale: 1, rotateX: 0, duration: 0.45, ease: 'none' }
         )
           .to('[data-grove-evening]', { opacity: 1, duration: 0.45, ease: 'none' })
@@ -163,8 +120,6 @@ export function GroveJourneySection() {
     return () => ctx.revert();
   }, [reducedMotion]);
 
-  const googleRating = RESTAURANT_PROFILE.ratings[0];
-
   return (
     <section
       ref={sectionRef}
@@ -172,43 +127,45 @@ export function GroveJourneySection() {
       aria-label="Enter the Grove"
       className="relative overflow-hidden"
     >
-      {/* Part A: Daylight -> Dusk Coconut Grove Stage on Soft Peach */}
-      <div className="border-y border-peach-border bg-peach-soft py-16 md:py-24">
-        <Container>
+      {/* Part A: Cream Editorial Canvas + Mandatory Demo Watermark */}
+      <div className="relative bg-cream py-16 md:py-24">
+        <Container className="relative">
+          {/* Desktop / Tablet Upper-Right Whitespace Placement */}
+          <div className="mb-6 flex justify-end lg:mb-0 lg:absolute lg:top-0 lg:right-12">
+            <DemoWatermark />
+          </div>
+
           <div data-grove-header className="mx-auto max-w-3xl">
             <div data-grove-intro>
               <SectionHeading
-                tamilLabel="பசுமைத் தோட்டம்"
-                eyebrow="The Setting · Chinnavedampatti"
-                title="From Sunlit Coconut Lawn to Lantern-Lit Tents"
-                description="Built on Oor Gounder Thottam along the Saravanampatti to Thudiyalur corridor, Thennan Cholai seats families and groups across an open-air lawn, private bamboo tents, and a covered reception veranda."
+                eyebrow="Act 02 · Enter the Grove"
+                title="Where Coconut Groves Meet South Indian Hospitality"
+                description="By day, a shaded tropical lawn framed by palms; by dusk, a glowing sanctuary designed for unhurried family meals and intimate evening gatherings."
                 align="center"
               />
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 border-y border-peach-border py-4 text-sm font-medium text-ink">
+            <div
+              data-grove-pillars
+              className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 border-y border-sand-border py-4 text-xs font-semibold uppercase tracking-[0.16em] text-forest"
+            >
               {RESTAURANT_PROFILE.highlights.map((item) => (
-                <span key={item} className="inline-flex items-center gap-2">
+                <span
+                  key={item}
+                  data-grove-pillar
+                  className="inline-flex items-center gap-2"
+                >
                   <span
-                    className="h-1.5 w-1.5 rotate-45 bg-red-brand"
+                    className="h-1.5 w-1.5 rounded-full bg-gold"
                     aria-hidden="true"
                   />
                   {item}
                 </span>
               ))}
-              {googleRating ? (
-                <span className="inline-flex items-center gap-2 tabular-nums">
-                  <span
-                    className="h-1.5 w-1.5 rotate-45 bg-red-brand"
-                    aria-hidden="true"
-                  />
-                  {googleRating.rating}/5 ({googleRating.count.toLocaleString('en-IN')}{' '}
-                  Google Reviews)
-                </span>
-              ) : null}
             </div>
           </div>
 
+          {/* Pinned Desktop Stage: Day-to-Dusk Grove Transition */}
           <div
             ref={pinWrapperRef}
             className="mt-12 md:mt-16"
@@ -216,191 +173,149 @@ export function GroveJourneySection() {
           >
             <div
               data-grove-frame
-              className="relative aspect-[16/9] w-full overflow-hidden rounded-sm border border-peach-border bg-white-canvas p-2 shadow-sm sm:p-2.5"
+              className="relative aspect-[16/9] w-full overflow-hidden rounded-lg border border-sand-border bg-forest-deep"
             >
-              <div className="relative h-full w-full overflow-hidden rounded-[2px] bg-red-deep">
+              <Image
+                src="/media/photos/05-garden-daylight.webp"
+                alt="Daylight view of Thennan Cholai outdoor garden dining lawn beneath coconut trees"
+                fill
+                sizes="(max-width: 768px) 100vw, 1200px"
+                className="object-cover"
+              />
+
+              {/* Evening crossfade layer controlled by ScrollTrigger on desktop */}
+              <div
+                data-grove-evening
+                className="pointer-events-none absolute inset-0 opacity-0"
+              >
                 <Image
-                  src="/media/photos/05-garden-daylight.webp"
-                  alt="Daylight view of the Thennan Cholai coconut-grove lawn with kids ride-on toys and tent pavilions"
+                  src="/media/photos/08-evening-palms.webp"
+                  alt="Evening coconut palms illuminated at Thennan Cholai"
                   fill
                   sizes="(max-width: 768px) 100vw, 1200px"
                   className="object-cover"
                 />
+              </div>
 
-                <div
-                  data-grove-evening
-                  className="pointer-events-none absolute inset-0 opacity-0"
-                >
-                  <Image
-                    src="/media/photos/08-evening-palms.webp"
-                    alt="Evening coconut palms and outdoor projector event on the lawn"
-                    fill
-                    sizes="(max-width: 768px) 100vw, 1200px"
-                    className="object-cover"
-                  />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-forest-deep/80 via-transparent to-transparent"
+              />
+
+              <div className="absolute bottom-4 left-4 right-4 flex flex-col justify-between gap-2 sm:bottom-6 sm:left-8 sm:right-8 sm:flex-row sm:items-end">
+                <div className="relative min-h-[2.25rem]">
+                  <p
+                    data-grove-day-label
+                    className="font-display text-xl text-ivory sm:text-2xl"
+                  >
+                    Daylight · The Open-Air Coconut Grove
+                  </p>
+                  <p
+                    data-grove-evening-label
+                    className="pointer-events-none absolute inset-0 font-display text-xl text-gold opacity-0 sm:text-2xl"
+                  >
+                    Dusk · Illuminated Palms &amp; Lanterns
+                  </p>
                 </div>
-
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-red-deep/90 via-transparent to-transparent"
-                />
-
-                <div className="absolute bottom-4 left-4 right-4 flex flex-col justify-between gap-2 sm:bottom-6 sm:left-8 sm:right-8 sm:flex-row sm:items-end">
-                  <div className="relative min-h-[2.25rem]">
-                    <p
-                      data-grove-day-label
-                      className="font-display text-xl text-ivory sm:text-2xl"
-                    >
-                      Daylight · Open-Air Lawn &amp; Family Play Area
-                    </p>
-                    <p
-                      data-grove-evening-label
-                      className="pointer-events-none absolute inset-0 font-display text-xl text-peach-glow opacity-0 sm:text-2xl"
-                    >
-                      Dusk · Illuminated Palms &amp; Lawn Gatherings
-                    </p>
-                  </div>
-                  <span className="font-sans text-xs font-medium text-peach-glow">
-                    {RESTAURANT_PROFILE.landmark} · {RESTAURANT_PROFILE.city}
-                  </span>
-                </div>
+                <span className="font-sans text-xs uppercase tracking-[0.18em] text-gold">
+                  {RESTAURANT_PROFILE.city} · Garden Lawn
+                </span>
               </div>
             </div>
           </div>
         </Container>
       </div>
 
-      {/* Part B: Interactive Private Tent & Lawn Seating Explorer on Ivory White */}
-      <div data-tent-section className="bg-white-canvas py-16 md:py-24">
+      {/* Part B: Private Tent & Garden Spatial Split */}
+      <div data-tent-section className="bg-sand py-16 md:py-24">
         <Container>
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
             <div className="grid grid-cols-12 items-center gap-4 lg:col-span-6">
-              <div data-tent-primary className="col-span-7">
-                <KolamFrame tone="red-on-light" className="rounded-sm bg-peach-soft">
-                  <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[2px] bg-red-deep">
-                    <Image
-                      src="/media/photos/03-tent-dining.webp"
-                      alt="Warmly lit private tent pavilion for four guests at night"
-                      fill
-                      sizes="(max-width: 1024px) 60vw, 360px"
-                      className="object-cover"
-                    />
-                  </div>
-                </KolamFrame>
+              <div
+                data-tent-primary
+                className="col-span-7 overflow-hidden rounded-lg border border-sand-border bg-forest-deep shadow-sm"
+              >
+                <div className="relative aspect-[3/4] w-full">
+                  <Image
+                    src="/media/photos/03-tent-dining.webp"
+                    alt="Private tent-style dining space illuminated in the evening"
+                    fill
+                    sizes="(max-width: 1024px) 60vw, 360px"
+                    className="object-cover"
+                  />
+                </div>
               </div>
 
               <div
                 data-tent-secondary
-                className="col-span-5 overflow-hidden rounded-sm border border-peach-border bg-peach-soft p-2 shadow-sm"
+                className="col-span-5 overflow-hidden rounded-lg border border-sand-border bg-forest-deep shadow-sm"
               >
-                <div className="relative aspect-[3/2] w-full overflow-hidden rounded-[2px] bg-red-deep">
+                <div className="relative aspect-[3/2] w-full">
                   <Image
-                    src="/media/photos/14-tent-interior-setup.webp"
-                    alt="Granite table inside a bamboo-lined tent laid with fresh banana leaves"
+                    src="/media/photos/06-tent-view.webp"
+                    alt="Private tent pavilion view surrounded by tropical greenery"
                     fill
                     sizes="(max-width: 1024px) 40vw, 280px"
                     className="object-cover"
                   />
                 </div>
-                <p className="mt-2 px-1 text-xs font-medium text-ink-muted">
-                  Banana-leaf table service inside bamboo tents
-                </p>
               </div>
             </div>
 
             <div className="space-y-6 lg:col-span-6">
               <SectionHeading
-                tamilLabel="இருக்கை வகைகள்"
-                eyebrow="Dining Spaces"
-                title="Private Tents for Four, Group Pavilions for Eight or More"
-                description="Choose how your family or group prefers to be seated across our Chinnavedampatti property."
+                eyebrow="Signature Atmosphere"
+                title="Dine Beneath the Palms, or Inside a Private Tent"
+                description="Choose between breezy open-air lawn tables or sheltered private tent pavilions crafted for quiet conversation, family celebrations, and unhurried evenings."
               />
 
-              {/* Interactive Seating Zone Switcher */}
-              <div
-                role="tablist"
-                aria-label="Seating zone overview"
-                className="flex flex-wrap gap-2"
-              >
-                {COURTYARD_ZONES.map((zone) => {
-                  const selected = zone.id === activeSpace.id;
-                  return (
-                    <button
-                      key={zone.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={selected}
-                      onClick={() => setSelectedSpaceId(zone.id)}
-                      className={`inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-sm border px-3.5 py-2 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-brand sm:text-sm ${
-                        selected
-                          ? 'border-red-brand bg-red-brand text-ivory shadow-sm'
-                          : 'border-peach-border bg-peach-soft text-ink hover:bg-peach-warm'
-                      }`}
-                    >
-                      {zone.id === 'tent' ? (
-                        <Tent className="h-4 w-4 shrink-0" aria-hidden="true" />
-                      ) : zone.id === 'lawn' ? (
-                        <Trees className="h-4 w-4 shrink-0" aria-hidden="true" />
-                      ) : (
-                        <Users className="h-4 w-4 shrink-0" aria-hidden="true" />
-                      )}
-                      <span>{zone.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="rounded-sm border border-peach-border bg-peach-soft p-5 sm:p-6">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className="font-display text-2xl font-medium text-red-brand">
-                    {activeSpace.label}
-                  </h3>
-                  <span className="font-tamil text-xs font-medium text-ink-muted">
-                    {activeSpace.tamilLabel}
-                  </span>
+              <div className="grid grid-cols-1 gap-4 border-t border-sand-border pt-6 sm:grid-cols-2">
+                <div className="flex items-start gap-3">
+                  <Trees
+                    className="mt-0.5 h-5 w-5 shrink-0 text-burgundy"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <h3 className="font-sans text-sm font-semibold text-forest">
+                      Outdoor Garden Lawn
+                    </h3>
+                    <p className="mt-1 text-sm text-muted">
+                      Natural tropical landscaping and evening palm illumination.
+                    </p>
+                  </div>
                 </div>
-                <p className="mt-2.5 text-sm leading-relaxed text-ink">
-                  {activeSpace.summary}
-                </p>
-                <ul className="mt-4 space-y-2 border-t border-peach-border pt-4 text-xs text-ink-muted sm:text-sm">
-                  {activeSpace.notes.map((note) => (
-                    <li key={note} className="flex items-start gap-2">
-                      <span
-                        aria-hidden="true"
-                        className="mt-1.5 h-1.5 w-1.5 shrink-0 rotate-45 bg-red-brand"
-                      />
-                      <span>{note}</span>
-                    </li>
-                  ))}
-                </ul>
+
+                <div className="flex items-start gap-3">
+                  <Tent
+                    className="mt-0.5 h-5 w-5 shrink-0 text-burgundy"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <h3 className="font-sans text-sm font-semibold text-forest">
+                      Private Tent Pavilions
+                    </h3>
+                    <p className="mt-1 text-sm text-muted">
+                      Intimate tented seating set apart on the lawn.
+                    </p>
+                  </div>
+                </div>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-4 border-t border-peach-border pt-4 text-xs text-ink-muted">
-                <span className="inline-flex items-center gap-2 font-medium text-ink">
-                  <Car className="h-4 w-4 text-red-brand" aria-hidden="true" />
-                  Free &amp; ample on-site parking + wheelchair access
-                </span>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-wrap items-center gap-4 pt-2">
                 <Button
                   type="button"
-                  variant="primary"
+                  variant="accent"
                   size="lg"
-                  onClick={() => openReservation(activeSpace.zone)}
+                  onClick={() => openReservation('private-tent')}
                 >
-                  {activeSpace.ctaLabel}
+                  Reserve a Private Tent
                 </Button>
-                <Button href="/inquiries" variant="outline" size="lg">
+                <Button href="/#act-table" variant="outline" size="lg">
                   <Utensils className="h-4 w-4" aria-hidden="true" />
-                  Lawn Events &amp; Catering
+                  Explore The Table
                 </Button>
               </div>
             </div>
-          </div>
-
-          <div className="pt-14">
-            <KolamDivider variant="red" />
           </div>
         </Container>
       </div>

@@ -2,10 +2,12 @@
 
 Welcome to the **Thennan Cholai (தென்னஞ்சோலை)** repository.
 
-## Quick Setup (Next Computer)
+## Quick Setup
 1. Ensure Node.js `20+` and `npm` `10+` are installed.
-2. Install dependencies:
+2. Clone and install dependencies:
    ```bash
+   git clone https://github.com/code-aarush/Thennan-Cholai.git
+   cd Thennan-Cholai
    npm ci
    ```
 3. Start the local dev server:
@@ -15,11 +17,11 @@ Welcome to the **Thennan Cholai (தென்னஞ்சோலை)** repository
 4. Open `http://localhost:3000`.
 
 ## Essential Reading Before Coding
-1. **[`RAMESHWARAM_CAFE_REFERENCE_ANALYSIS.md`](../RAMESHWARAM_CAFE_REFERENCE_ANALYSIS.md)** — Primary architectural & visual plan merging `https://therameshwaramcafe.org/` (watch [`reference-media/rameshwaramcafe-walkthrough.mp4`](../reference-media/rameshwaramcafe-walkthrough.mp4)) with Thennan Cholai's official assets.
-2. **[`docs/THENNAN_CHOLAI_RESEARCH_AND_REPO_ANALYSIS.md`](./THENNAN_CHOLAI_RESEARCH_AND_REPO_ANALYSIS.md)** — Full external restaurant facts, corporate registry, Zomato/Swiggy prices, and Google Maps metrics.
-3. **[`context.md`](../context.md)** — Canonical business facts (`CONFIRMED` / `VERIFY WITH CLIENT`).
-4. **[`AGENTS.md`](../AGENTS.md)** — Workspace engineering rules and Next.js 16 practices.
-5. **[`docs/DESIGN_SYSTEM.md`](./DESIGN_SYSTEM.md)** & **[`docs/ASSET_INVENTORY.md`](./ASSET_INVENTORY.md)** — Verified asset catalog (`18` photos, `4` stills, `4` reels, plus `hero-portal.mp4` and `lotus-mask.svg`).
+1. **[`context.md`](../context.md)** — Canonical project memory (approved **Enter the Grove** baseline vs. preserved research).
+2. **[`AGENTS.md`](../AGENTS.md)** — Mandatory workspace engineering rules and design governance.
+3. **[`CONTRIBUTING.md`](../CONTRIBUTING.md)** — Branching, commit conventions, and Pull Request workflow.
+4. **[`docs/DESIGN_SYSTEM.md`](./DESIGN_SYSTEM.md)** — Active **Enter the Grove** design system (Forest, Deep Canopy, Cream, Sand, Burgundy, Gold).
+5. **[`docs/RESEARCH_KNOWLEDGE_INDEX.md`](./RESEARCH_KNOWLEDGE_INDEX.md)** — Separate Rameshwaram Cafe & competitor research knowledge base (reference only; does not supersede the active design).
 
 ## Required Verification Before Merging
 ```bash
@@ -27,4 +29,3 @@ npm run lint
 npm run typecheck
 npm run build
 ```
-All three checks must pass cleanly without TypeScript errors, broken `<Image>` attributes, or ungrounded business claims.

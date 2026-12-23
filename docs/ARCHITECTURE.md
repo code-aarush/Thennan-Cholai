@@ -1,44 +1,52 @@
-# Architecture Overview — Thennan Cholai Website
+# Architecture Overview — Thennan Cholai Website Demo
 
 ## 1. Framework & Runtime
-- **Next.js `16.5.3` (App Router)** with React `19.3.1` and TypeScript (`strict: true`).
-- **Static-first Prerendering (`○ Static`):** All public routes render statically at build time (`cacheComponents: true`, `partialPrefetching: true`), while interactive `'use client'` leaf components handle menu filtering, photo lightbox, `9:16` reel playback, mobile nav, and reservation/business inquiry forms.
+- **Next.js App Router** (`src/app/`) with React and TypeScript (`strict: true`).
+- **Static-first rendering:** Pages render as Server Components by default for fast initial load and clean SEO metadata; interactive leaf components (`'use client'`) handle menu filtering, gallery lightbox/video controls, mobile nav, and simulated table reservations.
 
 ## 2. Directory Responsibilities
 ```text
 src/
-├── app/
-│   ├── page.tsx               # / — 5-act interactive narrative
-│   ├── menu/page.tsx          # /menu — Searchable & filterable full menu
-│   ├── reserve/page.tsx       # /reserve — Dedicated table & private tent booking
-│   ├── inquiries/page.tsx     # /inquiries — Private events, projector lawn & catering inquiries
-│   ├── gallery/page.tsx       # /gallery — Photography lightbox, 9:16 reels & YouTube links
-│   ├── contact/page.tsx       # /contact — Chinnavedampatti location, hours, reviews & form
-│   ├── layout.tsx             # Fonts, JSON-LD Restaurant schema, Header, Footer, ReservationProvider
-│   └── globals.css            # Tailwind CSS v4 tokens
+├── app/                 # App Router pages, layout.tsx, globals.css, metadata
 ├── components/
-│   ├── layout/                # Header, Footer, MobileNav
-│   ├── ui/                    # Container, Button, Badge, SectionHeading, Reveal
-│   ├── sections/              # Homepage 5-act sections
-│   ├── menu/                  # MenuExplorer (category tabs, dietary filters, search)
-│   ├── gallery/               # GalleryExperience (photo filter grid, lightbox, video modal)
-│   ├── reservation/           # ReservationContext, ReservationModal, ReservationForm
-│   └── inquiries/             # BusinessInquiryForm (events, catering, corporate, general)
-├── data/                      # Typed static business, menu, and media truth (src/data/*.ts)
-├── lib/                       # Pure formatters & WhatsApp/email/webhook inquiry helpers
-├── hooks/                     # usePointerParallax, useReducedMotion
-└── types/                     # Strict TypeScript domain interfaces
+│   ├── layout/          # Header, Footer, MobileNav
+│   ├── ui/              # Reusable primitives (Button, Badge, Container, SectionHeading)
+│   ├── sections/        # Homepage editorial bands (Hero, DiningExperience, CulinaryHighlights)
+│   ├── menu/            # Digital menu filters and dish cards
+│   ├── gallery/         # Photo grid, lightbox, 9:16 reel cards
+│   └── reservation/     # Simulated reservation form and confirmation state
+├── data/                # Centralised restaurant, menu, and media data modules
+├── hooks/               # Reusable client hooks (e.g., useMediaQuery, useLightbox)
+├── lib/                 # Pure utilities (classnames, formatters, validation)
+└── types/               # TypeScript domain interfaces
 ```
+*(Subdirectories under `src/` will be created incrementally as each phase is implemented.)*
 
-## 3. Static-Frontend Inquiry & Reservation Dispatch (`src/lib/inquiries.ts`)
-Because the site operates as a static frontend without a dedicated database:
-1. Forms validate all required fields cleanly on the client with accessible error messages.
-2. On submit, the visitor receives an instant **Formatted Inquiry Summary** with real actionable dispatch options:
-   - **Send via WhatsApp** (`https://wa.me/919363772939?text=...` prefilled with structured request details)
-   - **Copy Inquiry Details** (clipboard copy with live confirmation)
-   - **Call Directly** (`tel:+919363772939`)
-   - **Optional Webhook Dispatch:** If `NEXT_PUBLIC_INQUIRY_ENDPOINT` is configured in environment variables, submits via `POST` (`Accept: application/json`) automatically.
+## 3. Data & Presentation Separation
+- All restaurant details, confirmed menu items, and media descriptors live in `src/data/` typed against `src/types/`.
+- UI components receive typed props and never embed raw business strings or unverified claims.
+- Missing client data (prices, phone, address, hours) is explicitly modelled as optional or typed `PendingClientInput` placeholders.
 
-## 4. Media Strategy
-- **Originals:** `Thennan_Cholai_Media/` (outside git / ignored) stays untouched.
-- **Runtime Serving:** Optimised `.webp` photography, brand logo, `.jpg` reel posters, and `.mp4` reels live in `public/media/`. Hero photo uses Next.js 16 `<Image preload fetchPriority="high">`; videos strictly use `preload="none"`.
+## 4. Media Handling Strategy
+- **Archive:** `Thennan_Cholai_Media/` remains an untouched source archive.
+- **Serving:** Web-optimised `.webp` photos, `.jpg` reel posters, and `.mp4` reels will be served from `public/media/` using Next.js `<Image>` (for photos/stills) and native `<video preload="none" playsInline controls>` (for reels).
+- **Attribution:** Reel cards retain creator handles (`@thennancholai`, `@thefoodiechefff`) as documented in `Thennan_Cholai_Media/Gallery.html`.
+
+## 5. Routing Strategy (Planned)
+- `/` — Editorial Homepage (Identity, Garden & Tent Dining, Culinary Highlights, Reels Teaser, Location CTA)
+- `/menu` — Filterable Digital Menu
+- `/reserve` — Simulated Table Reservation Request
+- `/gallery` — Curated Photography & 9:16 Video Reels
+- `/contact` — Coimbatore Location, Map Link & Contact Placeholders
+
+## 6. Performance & SEO
+- Optimise LCP by preloading only the primary hero `.webp` image.
+- Lazy-load below-the-fold images and set `preload="none"` on all MP4 reels (total video archive ~55.6 MB).
+- Configure `metadata` in `src/app/layout.tsx` and per-route `Metadata` exports with accurate Coimbatore restaurant context (no fabricated claims).
+
+## 7. Future Production Extensibility
+When commissioned for production:
+1. Replace `src/data/menu.ts` with client-approved menu & pricing (or a headless CMS).
+2. Connect `/reserve` form submission to a serverless route handler + WhatsApp Business / email notification / booking system.
+3. Add verified Google Maps embed, click-to-call `tel:` links, and confirmed photographer/music licenses.
+

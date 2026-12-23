@@ -3,50 +3,27 @@ export interface NavLink {
   href: string;
 }
 
-export interface PlatformRating {
-  platform: string;
-  rating: number;
-  count: number;
-  note?: string;
-}
-
 export interface RestaurantProfile {
   name: string;
   tamilName: string;
   tagline: string;
-  tamilTagline: string;
   category: string;
-  legalEntity: string;
-  cin: string;
-  incorporatedDate: string;
   city: string;
   region: string;
-  locality: string;
-  landmark: string;
-  streetAddress: string;
-  pinCode: string;
-  pinCodeNote: string;
-  plusCode: string;
-  coordinates: {
-    lat: number;
-    lng: number;
-  };
   googleMapsUrl: string;
-  googleMapsEmbedUrl: string;
   googlePlaceId: string;
-  phone: string;
-  phoneHref: string;
-  whatsappDigits: string;
   instagramHandle: string;
   instagramUrl: string;
-  operatingHours: string;
-  happyHours: string;
-  districtHoursNote: string;
-  costForTwo: string;
-  kitchenPledge: string;
-  logoSrc: string;
-  ratings: readonly PlatformRating[];
-  amenities: readonly string[];
-  popularTopics: readonly { topic: string; mentions: number }[];
+  /** Pending client input fields represented honestly as null */
+  streetAddress: string | null;
+  phone: string | null;
+  whatsappNumber: string | null;
+  email: string | null;
+  operatingHours: string | null;
+  logoUrl: string | null;
   highlights: readonly string[];
+  isDemo: boolean;
+  demoNotice: string;
+  rightsNotice: string;
 }
+

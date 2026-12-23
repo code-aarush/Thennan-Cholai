@@ -1,58 +1,60 @@
 @import "tailwindcss";
 
 :root {
-  --color-white-canvas: #fffdf9;
-  --color-peach-soft: #fdf1e6;
-  --color-peach-warm: #f8dec7;
-  --color-peach-border: #e5c2a4;
-  --color-peach-glow: #ffe8c2;
-  --color-peach-accent: #ea9044;
-  --color-peach-muted: #f7d5ba;
-
-  --color-red-brand: #80210d;
-  --color-red-deep: #4d1106;
-  --color-red-hover: #661909;
-  --color-red-soft: #a32b12;
-
-  --color-ink: #2a140e;
-  --color-ink-muted: #6b4236;
-  --color-ivory: #fffdf9;
-  --color-veg: #276238;
+  --color-forest: #18362b;
+  --color-forest-deep: #11261e;
+  --color-cream: #f9f6ed;
+  --color-sand: #efe9d8;
+  --color-sand-strong: #e4dac2;
+  --color-sand-border: #dcd3bc;
+  --color-burgundy: #7a2e3a;
+  --color-burgundy-hover: #63232d;
+  --color-gold: #c89b54;
+  --color-gold-hover: #b88a42;
+  --color-charcoal: #1f2421;
+  --color-muted: #4e5953;
+  --color-ivory: #f9f6ed;
+  --color-ivory-muted: #c9d3cd;
+  --color-veg: #2e6f40;
 }
 
 @theme inline {
-  --color-white-canvas: var(--color-white-canvas);
-  --color-peach-soft: var(--color-peach-soft);
-  --color-peach-warm: var(--color-peach-warm);
-  --color-peach-border: var(--color-peach-border);
-  --color-peach-glow: var(--color-peach-glow);
-  --color-peach-accent: var(--color-peach-accent);
-  --color-peach-muted: var(--color-peach-muted);
-
-  --color-red-brand: var(--color-red-brand);
-  --color-red-deep: var(--color-red-deep);
-  --color-red-hover: var(--color-red-hover);
-  --color-red-soft: var(--color-red-soft);
-
-  --color-ink: var(--color-ink);
-  --color-ink-muted: var(--color-ink-muted);
+  --color-forest: var(--color-forest);
+  --color-forest-deep: var(--color-forest-deep);
+  --color-cream: var(--color-cream);
+  --color-sand: var(--color-sand);
+  --color-sand-strong: var(--color-sand-strong);
+  --color-sand-border: var(--color-sand-border);
+  --color-burgundy: var(--color-burgundy);
+  --color-burgundy-hover: var(--color-burgundy-hover);
+  --color-gold: var(--color-gold);
+  --color-gold-hover: var(--color-gold-hover);
+  --color-charcoal: var(--color-charcoal);
+  --color-muted: var(--color-muted);
   --color-ivory: var(--color-ivory);
+  --color-ivory-muted: var(--color-ivory-muted);
   --color-veg: var(--color-veg);
 
   --font-display: var(--font-cormorant), Georgia, serif;
   --font-sans: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
-  --font-tamil: var(--font-noto-tamil), serif;
+  --font-tamil: var(--font-noto-tamil), sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 body {
-  background-color: var(--color-white-canvas);
-  color: var(--color-ink);
+  background-color: var(--color-cream);
+  color: var(--color-charcoal);
   font-family: var(--font-sans);
-  line-height: 1.65;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -61,96 +63,4 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  text-wrap: balance;
-}
-
-section[id] {
-  scroll-margin-top: 5.5rem;
-}
-
-a,
-button,
-summary,
-[role="button"] {
-  touch-action: manipulation;
-}
-
-button:not(:disabled),
-a[href],
-summary,
-[role="button"]:not([aria-disabled="true"]) {
-  cursor: pointer;
-}
-
-.font-tamil {
-  font-family: var(--font-tamil);
-}
-
-.kolam-pulli-light {
-  background-image: radial-gradient(rgba(128, 33, 13, 0.08) 1.25px, transparent 1.25px);
-  background-size: 24px 24px;
-}
-
-.kolam-pulli-red {
-  background-image: radial-gradient(rgba(255, 232, 194, 0.11) 1.25px, transparent 1.25px);
-  background-size: 26px 26px;
-}
-
-@keyframes kolam-stroke-draw {
-  0% {
-    stroke-dashoffset: var(--kolam-length, 480);
-    opacity: 0.25;
-  }
-  100% {
-    stroke-dashoffset: 0;
-    opacity: 1;
-  }
-}
-
-.kolam-stroke-animate {
-  stroke-dasharray: var(--kolam-length, 480);
-  stroke-dashoffset: var(--kolam-length, 480);
-  animation: kolam-stroke-draw 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.peach-sheen-card {
-  position: relative;
-  overflow: hidden;
-}
-
-.peach-sheen-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    115deg,
-    transparent 20%,
-    rgba(255, 232, 194, 0.22) 48%,
-    rgba(234, 144, 68, 0.16) 52%,
-    transparent 78%
-  );
-  transform: translateX(-130%);
-  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.peach-sheen-card:hover::after,
-.peach-sheen-card:focus-within::after {
-  transform: translateX(130%);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  .kolam-stroke-animate {
-    animation: none;
-    stroke-dashoffset: 0;
-    opacity: 1;
-  }
-
-  .peach-sheen-card::after {
-    display: none;
-  }
 }

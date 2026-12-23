@@ -6,7 +6,7 @@ import { InvitationSection } from '@/components/sections/InvitationSection';
 
 export default function Home() {
   return (
-    <main id="main-content" className="flex flex-1 flex-col overflow-x-clip">
+    <main className="flex flex-1 flex-col">
       <HeroArrivalSection />
       <GroveJourneySection />
       <SpatialTableSection />
