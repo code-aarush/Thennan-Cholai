@@ -14,7 +14,7 @@
 - **YouTube Thumbnails (`video-thumbnails/youtube/`):** 4 thumbnails (`1hbvpZyc8ug`, `Qn0alZgsemw`, `szx3iz628vc`, `uU1eUtdj0gM`).
 
 ## 3. Teammate-Staged Redesign Assets (Moved from `public/media/` to keep active runtime clean)
-- `reference-media/teammate-staged-assets/brand/`: `logo-original.jpg` (`447×447`), `logo.webp`, `lotus-mask.svg` (`1000×1000`).
+- `reference-media/teammate-staged-assets/brand/`: `logo.webp` (`447×447` WebP alternate of `reference-media/Logo/logo..jpg`), `lotus-mask.svg` (`1000×1000`). *(Byte-identical `logo-original.jpg` duplicate removed during cleanup; canonical source is `reference-media/Logo/logo..jpg`.)*
 - `reference-media/teammate-staged-assets/photos/`: `09-lawn-golden-hour.webp` through `18-tent-pavilion-front.webp` (10 photos).
 - `reference-media/teammate-staged-assets/videos/`: `hero-portal.mp4` (`1080×720`, `~4.3 MB`).
 

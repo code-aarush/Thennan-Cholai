@@ -1,8 +1,8 @@
 # Rameshwaram Cafe Reference Analysis & Architecture Blueprint — Thennan Cholai (`தென்னஞ்சோலை`)
 
-> **Primary Reference Video (Committed in Repo):** [`reference-media/rameshwaramcafe-walkthrough.mp4`](./reference-media/rameshwaramcafe-walkthrough.mp4) (`00:00.000` – `03:06.470`, `1600x850`, 30 fps)  
+> **Primary Reference Video (Committed in Repo):** [`reference-media/rameshwaramcafe-walkthrough.mp4`](../../../reference-media/rameshwaramcafe-walkthrough.mp4) (`00:00.000` – `03:06.470`, `1600x850`, 30 fps)  
 > **Live Site Audited:** `https://therameshwaramcafe.org/` (computed styles, layout grid telemetry, and stylesheets `post-6.css`, `post-12.css`, `post-1813.css`, `post-1468.css`)  
-> **Brand Business & Verified Facts Reference:** [`docs/THENNAN_CHOLAI_RESEARCH_AND_REPO_ANALYSIS.md`](./docs/THENNAN_CHOLAI_RESEARCH_AND_REPO_ANALYSIS.md) & [`context.md`](./context.md)  
+> **Brand Business & Verified Facts Reference:** [`THENNAN_CHOLAI_RESEARCH_AND_REPO_ANALYSIS.md`](./sources/THENNAN_CHOLAI_RESEARCH_AND_REPO_ANALYSIS.md) & [`context.md`](../../../context.md)  
 > **Target Status:** Ready-to-execute architectural & visual blueprint for continuing development on the next computer. Current `src/` ships a clean, building baseline while this document defines the complete Rameshwaram-inspired redesign specification.
 
 ---

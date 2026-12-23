@@ -1,4 +1,4 @@
-import type { GalleryItem, MediaAsset } from '@/types';
+import type { MediaAsset } from '@/types';
 
 export const MEDIA_ASSETS: readonly MediaAsset[] = [
   {
@@ -202,97 +202,7 @@ export const MEDIA_ASSETS: readonly MediaAsset[] = [
   },
 ];
 
-export const GALLERY_ITEMS: readonly GalleryItem[] = [
-  {
-    id: 'gal-garden-night',
-    assetId: 'garden-at-night',
-    category: 'ambience-garden',
-    caption: 'Illuminated outdoor garden dining at night',
-    featuredOnHome: true,
-  },
-  {
-    id: 'gal-tent-dining',
-    assetId: 'tent-dining',
-    category: 'private-tents',
-    caption: 'Private tent-style dining pavilion',
-    featuredOnHome: true,
-  },
-  {
-    id: 'gal-tent-view',
-    assetId: 'tent-view',
-    category: 'private-tents',
-    caption: 'Evening view of the private tent lawn',
-    featuredOnHome: true,
-  },
-  {
-    id: 'gal-banana-leaf',
-    assetId: 'banana-leaf-meal',
-    category: 'food-drinks',
-    caption: 'Traditional South Indian banana-leaf meal',
-    featuredOnHome: true,
-  },
-  {
-    id: 'gal-curry',
-    assetId: 'curry',
-    category: 'food-drinks',
-    caption: 'House curry specialty',
-    featuredOnHome: true,
-  },
-  {
-    id: 'gal-garden-daylight',
-    assetId: 'garden-daylight',
-    category: 'ambience-garden',
-    caption: 'Daylight coconut grove dining lawn',
-    featuredOnHome: true,
-  },
-  {
-    id: 'gal-entrance',
-    assetId: 'entrance',
-    category: 'ambience-garden',
-    caption: 'Thennan Cholai restaurant entrance',
-    featuredOnHome: true,
-  },
-  {
-    id: 'gal-evening-palms',
-    assetId: 'evening-palms',
-    category: 'ambience-garden',
-    caption: 'Evening coconut palms',
-    featuredOnHome: true,
-  },
-  {
-    id: 'gal-wok',
-    assetId: 'still-wok',
-    category: 'food-drinks',
-    caption: 'Wok preparation in the kitchen',
-    featuredOnHome: true,
-  },
-  {
-    id: 'gal-reel-tour',
-    assetId: 'reel-restaurant-tour',
-    category: 'video-reels',
-    caption: 'Garden dining and food tour',
-    featuredOnHome: true,
-  },
-  {
-    id: 'gal-reel-dragon',
-    assetId: 'reel-dragon-chicken',
-    category: 'video-reels',
-    caption: 'Dragon Chicken feature',
-    featuredOnHome: true,
-  },
-  {
-    id: 'gal-reel-payasam',
-    assetId: 'reel-elaneer-payasam',
-    category: 'video-reels',
-    caption: 'Elaneer Payasam',
-    featuredOnHome: true,
-  },
-  {
-    id: 'gal-reel-betel',
-    assetId: 'reel-betel-drink',
-    category: 'video-reels',
-    caption: 'Betel after-dinner refreshment',
-    featuredOnHome: true,
-  },
-];
+export const VIDEO_REELS: readonly MediaAsset[] = MEDIA_ASSETS.filter(
+  (asset) => asset.kind === 'video'
+);
 

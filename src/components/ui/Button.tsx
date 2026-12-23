@@ -21,7 +21,7 @@ type NativeButtonProps = BaseProps &
     href?: undefined;
   };
 
-export type ButtonProps = LinkButtonProps | NativeButtonProps;
+type ButtonProps = LinkButtonProps | NativeButtonProps;
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:

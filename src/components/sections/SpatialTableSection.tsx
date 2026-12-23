@@ -1,76 +1,15 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import Image from 'next/image';
 import { Expand, Flame, Leaf, Sparkles, X } from 'lucide-react';
+import { MENU_SPOTLIGHTS } from '@/data/menu';
 import { usePointerParallax } from '@/hooks/usePointerParallax';
+import { useDialogLifecycle } from '@/hooks/useDialogLifecycle';
 import { Container } from '@/components/ui/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
-
-interface SpatialSpotlight {
-  id: string;
-  title: string;
-  badge: string;
-  badgeVariant: 'veg' | 'non-veg' | 'gold';
-  sourceNote: string;
-  observedItems: readonly string[];
-  imageSrc: string;
-  imageAlt: string;
-  summary: string;
-}
-
-const SPOTLIGHTS: readonly SpatialSpotlight[] = [
-  {
-    id: 'banana-leaf-meals',
-    title: 'Traditional Banana Leaf Meals',
-    badge: 'Vegetarian · Signage',
-    badgeVariant: 'veg',
-    sourceNote: 'Observed on restaurant signage & photography',
-    observedItems: ['Meals'],
-    imageSrc: '/media/photos/02-banana-leaf-meal.webp',
-    imageAlt: 'Traditional South Indian meal served on a fresh banana leaf',
-    summary:
-      'Classic South Indian banana-leaf dining served in the open-air garden setting.',
-  },
-  {
-    id: 'dragon-chicken',
-    title: 'Dragon Chicken',
-    badge: 'Non-Veg · Official Reel',
-    badgeVariant: 'non-veg',
-    sourceNote: 'Featured in @thennancholai kitchen reel',
-    observedItems: ['Dragon Chicken'],
-    imageSrc: '/media/stills/dragon-chicken.jpg',
-    imageAlt: 'Dragon Chicken prepared in the Thennan Cholai kitchen',
-    summary:
-      'Signature wok-tossed non-vegetarian specialty showcased in the restaurant’s official reel.',
-  },
-  {
-    id: 'curries-naatukozhi',
-    title: 'House Curries & Nallampatti Naatukozhi',
-    badge: 'Non-Veg · Signage',
-    badgeVariant: 'non-veg',
-    sourceNote: 'Observed on restaurant signage & gallery',
-    observedItems: ['Biryani', 'Nallampatti Naatukozhi', 'Mutton Chukka'],
-    imageSrc: '/media/photos/04-curry.webp',
-    imageAlt: 'South Indian house curry prepared at Thennan Cholai',
-    summary:
-      'Paired alongside Biryani and Mutton Chukka as part of the observed non-vegetarian offerings.',
-  },
-  {
-    id: 'evening-palms-refreshment',
-    title: 'Fresh Juice, Falooda & Betel Refreshment',
-    badge: 'Beverages & Desserts',
-    badgeVariant: 'gold',
-    sourceNote: 'Observed on signage & @thennancholai reels',
-    observedItems: ['Fresh Juice', 'Falooda', 'Elaneer Payasam', 'Betel Drink'],
-    imageSrc: '/media/stills/evening-refreshment.jpg',
-    imageAlt: 'Evening betel refreshment at Thennan Cholai',
-    summary:
-      'Includes Elaneer Payasam, Falooda, Fresh Juice, and after-dinner Betel Drink.',
-  },
-];
 
 export function SpatialTableSection() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -79,25 +18,14 @@ export function SpatialTableSection() {
   const closeDetailRef = useRef<HTMLButtonElement>(null);
   const pointer = usePointerParallax(frameRef, true);
 
-  const active = SPOTLIGHTS[activeIndex] ?? SPOTLIGHTS[0];
+  const active = MENU_SPOTLIGHTS[activeIndex] ?? MENU_SPOTLIGHTS[0];
+  const closeDetail = useCallback(() => setDetailOpen(false), []);
 
-  useEffect(() => {
-    if (!detailOpen) return;
-    const prevFocus = document.activeElement as HTMLElement | null;
-    closeDetailRef.current?.focus();
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setDetailOpen(false);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', onKey);
-      prevFocus?.focus();
-    };
-  }, [detailOpen]);
+  useDialogLifecycle({
+    isOpen: detailOpen,
+    onClose: closeDetail,
+    initialFocusRef: closeDetailRef,
+  });
 
   return (
     <section
@@ -131,7 +59,7 @@ export function SpatialTableSection() {
             aria-label="Signature offerings"
             className="space-y-3 lg:col-span-5"
           >
-            {SPOTLIGHTS.map((item, idx) => {
+            {MENU_SPOTLIGHTS.map((item, idx) => {
               const isSelected = idx === activeIndex;
               return (
                 <button

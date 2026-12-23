@@ -57,12 +57,15 @@ Thennan-Cholai/
 ├── .agents/rules/           # Antigravity modular coding, design & content rules
 ├── .github/                 # Pull Request template
 ├── docs/                    # Architecture, design system, motion, asset inventory, onboarding
-├── public/media/            # Optimised runtime photos, reel stills, and MP4 reels
+├── public/
+│   ├── brand/               # Official runtime logo (thennan-cholai-logo.jpg)
+│   └── media/               # 17 optimised runtime photos, reel stills, and MP4 reels
+├── reference-media/         # Preserved research walkthrough, external scans, source Logo/
 ├── src/
 │   ├── app/                 # App Router layout, globals.css, page.tsx
 │   ├── components/          # layout/, reservation/, sections/, ui/
 │   ├── data/                # Centralised restaurant, menu, and media data
-│   ├── hooks/               # Motion & parallax hooks
+│   ├── hooks/               # useDialogLifecycle, usePointerParallax, useReducedMotion
 │   └── types/               # Strict TypeScript interfaces
 ├── AGENTS.md                # Primary AI agent workspace instructions
 ├── CONTRIBUTING.md          # Branching, commit, and PR workflow
@@ -91,8 +94,11 @@ Thennan-Cholai/
 - [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) — Application architecture and data flow
 - [docs/CONTENT_REQUIREMENTS.md](./docs/CONTENT_REQUIREMENTS.md) — Information checklist needed from the client
 - [docs/DECISIONS.md](./docs/DECISIONS.md) — Architectural decision log
+- [docs/REPOSITORY_STRUCTURE.md](./docs/REPOSITORY_STRUCTURE.md) — Final directory architecture
+- [docs/MAINTENANCE_GUIDE.md](./docs/MAINTENANCE_GUIDE.md) — Developer & AI agent maintenance guide
+- [docs/ASSET_GOVERNANCE.md](./docs/ASSET_GOVERNANCE.md) — Media & brand asset separation rules
 - [docs/RESEARCH_KNOWLEDGE_INDEX.md](./docs/RESEARCH_KNOWLEDGE_INDEX.md) — Preserved Rameshwaram Cafe & competitor research (reference only)
-- [docs/RESTORATION_REPORT.md](./docs/RESTORATION_REPORT.md) — Selective restoration record (`restore/approved-thennan-design`)
+- [docs/CLEANUP_SUMMARY.md](./docs/CLEANUP_SUMMARY.md) — Repository cleanup summary (`chore/repository-cleanup`)
 
 ## Current Status
 - **Completed:** Foundation, Design System, Media Integration, and 5-Act Interactive Homepage Prototype.

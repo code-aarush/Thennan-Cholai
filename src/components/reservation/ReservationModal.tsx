@@ -1,8 +1,9 @@
 'use client';
 
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useRef, useState, type FormEvent } from 'react';
 import { Calendar, CheckCircle2, Clock, Info, Users, X } from 'lucide-react';
 import { RESTAURANT_PROFILE } from '@/data/restaurant';
+import { useDialogLifecycle } from '@/hooks/useDialogLifecycle';
 import { Button } from '@/components/ui/Button';
 import { BrandLogo } from '@/components/ui/BrandLogo';
 import type { SeatingZone } from '@/components/reservation/ReservationContext';
@@ -47,28 +48,11 @@ export function ReservationModal({
 
   const zone = zoneOverride ?? defaultZone;
 
-  useEffect(() => {
-    if (!isOpen) return;
-
-    const previousFocus = document.activeElement as HTMLElement | null;
-    closeRef.current?.focus();
-
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        onClose();
-      }
-    };
-
-    window.addEventListener('keydown', handleKey);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', handleKey);
-      previousFocus?.focus();
-    };
-  }, [isOpen, onClose]);
+  useDialogLifecycle({
+    isOpen,
+    onClose,
+    initialFocusRef: closeRef,
+  });
 
   if (!isOpen) return null;
 

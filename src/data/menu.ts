@@ -1,4 +1,4 @@
-import type { MenuCategory, MenuItem } from '@/types';
+import type { MenuCategory, MenuItem, MenuSpotlight } from '@/types';
 
 export const MENU_CATEGORIES: readonly MenuCategory[] = [
   {
@@ -112,6 +112,69 @@ export const MENU_ITEMS: readonly MenuItem[] = [
     description: null,
     imageSrc: '/media/stills/evening-refreshment.jpg',
     imageAlt: 'Evening betel refreshment at Thennan Cholai',
+  },
+];
+
+const itemNames = (ids: readonly string[]) =>
+  MENU_ITEMS.filter((item) => ids.includes(item.id)).map((item) => item.name);
+
+export const MENU_SPOTLIGHTS: readonly MenuSpotlight[] = [
+  {
+    id: 'banana-leaf-meals',
+    title: 'Traditional Banana Leaf Meals',
+    badge: 'Vegetarian · Signage',
+    badgeVariant: 'veg',
+    sourceNote: 'Observed on restaurant signage & photography',
+    observedItems: itemNames(['meals']),
+    imageSrc: '/media/photos/02-banana-leaf-meal.webp',
+    imageAlt: 'Traditional South Indian meal served on a fresh banana leaf',
+    summary:
+      'Classic South Indian banana-leaf dining served in the open-air garden setting.',
+  },
+  {
+    id: 'dragon-chicken',
+    title: 'Dragon Chicken',
+    badge: 'Non-Veg · Official Reel',
+    badgeVariant: 'non-veg',
+    sourceNote: 'Featured in @thennancholai kitchen reel',
+    observedItems: itemNames(['dragon-chicken']),
+    imageSrc: '/media/stills/dragon-chicken.jpg',
+    imageAlt: 'Dragon Chicken prepared in the Thennan Cholai kitchen',
+    summary:
+      'Signature wok-tossed non-vegetarian specialty showcased in the restaurant’s official reel.',
+  },
+  {
+    id: 'curries-naatukozhi',
+    title: 'House Curries & Nallampatti Naatukozhi',
+    badge: 'Non-Veg · Signage',
+    badgeVariant: 'non-veg',
+    sourceNote: 'Observed on restaurant signage & gallery',
+    observedItems: itemNames([
+      'biryani',
+      'nallampatti-naatukozhi',
+      'mutton-chukka',
+    ]),
+    imageSrc: '/media/photos/04-curry.webp',
+    imageAlt: 'South Indian house curry prepared at Thennan Cholai',
+    summary:
+      'Paired alongside Biryani and Mutton Chukka as part of the observed non-vegetarian offerings.',
+  },
+  {
+    id: 'evening-palms-refreshment',
+    title: 'Fresh Juice, Falooda & Betel Refreshment',
+    badge: 'Beverages & Desserts',
+    badgeVariant: 'gold',
+    sourceNote: 'Observed on signage & @thennancholai reels',
+    observedItems: itemNames([
+      'fresh-juice',
+      'falooda',
+      'elaneer-payasam',
+      'betel-drink',
+    ]),
+    imageSrc: '/media/stills/evening-refreshment.jpg',
+    imageAlt: 'Evening betel refreshment at Thennan Cholai',
+    summary:
+      'Includes Elaneer Payasam, Falooda, Fresh Juice, and after-dinner Betel Drink.',
   },
 ];
 

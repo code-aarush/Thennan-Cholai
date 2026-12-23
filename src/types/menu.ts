@@ -28,3 +28,15 @@ export interface MenuItem {
   imageAlt?: string;
 }
 
+export interface MenuSpotlight {
+  id: string;
+  title: string;
+  badge: string;
+  badgeVariant: 'veg' | 'non-veg' | 'gold';
+  sourceNote: string;
+  observedItems: readonly string[];
+  imageSrc: string;
+  imageAlt: string;
+  summary: string;
+}
+

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import Image from 'next/image';
 import {
   ChevronLeft,
@@ -9,12 +9,11 @@ import {
   Play,
   X,
 } from 'lucide-react';
-import { MEDIA_ASSETS } from '@/data/media';
+import { VIDEO_REELS } from '@/data/media';
 import type { MediaAsset } from '@/types';
+import { useDialogLifecycle } from '@/hooks/useDialogLifecycle';
 import { Container } from '@/components/ui/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-
-const VIDEO_REELS = MEDIA_ASSETS.filter((asset) => asset.kind === 'video');
 
 export function FireGallerySection() {
   const trackRef = useRef<HTMLDivElement>(null);
@@ -23,23 +22,13 @@ export function FireGallerySection() {
   const [isDragging, setIsDragging] = useState(false);
   const dragState = useRef({ startX: 0, scrollLeft: 0, moved: false });
 
-  useEffect(() => {
-    if (!activeReel) return;
-    const prevFocus = document.activeElement as HTMLElement | null;
-    closeVideoRef.current?.focus();
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+  const closeLightbox = useCallback(() => setActiveReel(null), []);
 
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setActiveReel(null);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', onKey);
-      prevFocus?.focus();
-    };
-  }, [activeReel]);
+  useDialogLifecycle({
+    isOpen: activeReel !== null,
+    onClose: closeLightbox,
+    initialFocusRef: closeVideoRef,
+  });
 
   const scrollTrackBy = (delta: number) => {
     trackRef.current?.scrollBy({ left: delta, behavior: 'smooth' });

@@ -5,6 +5,7 @@ export type {
   MenuCategoryId,
   MenuItem,
   MenuSource,
+  MenuSpotlight,
 } from './menu';
 export type {
   GalleryCategory,
