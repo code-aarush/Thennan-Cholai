@@ -8,6 +8,7 @@ import { PRIMARY_NAV_LINKS, RESTAURANT_PROFILE } from '@/data/restaurant';
 import { useReservation } from '@/components/reservation/ReservationContext';
 import { Container } from '@/components/ui/Container';
 import { Button } from '@/components/ui/Button';
+import { BrandLogo } from '@/components/ui/BrandLogo';
 import { MobileNav } from '@/components/layout/MobileNav';
 
 const SECTION_IDS = [
@@ -78,13 +79,16 @@ export function Header() {
         <Container className="flex h-16 items-center justify-between lg:h-20">
           <Link
             href="/#act-arrival"
-            className="group flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-forest"
+            className="group flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-forest"
           >
-            <span className="font-display text-2xl font-semibold leading-none tracking-tight text-ivory transition-colors group-hover:text-gold">
-              {RESTAURANT_PROFILE.name}
-            </span>
-            <span className="mt-1 font-tamil text-[11px] leading-none tracking-wide text-gold">
-              {RESTAURANT_PROFILE.tamilName} · {RESTAURANT_PROFILE.tagline}
+            <BrandLogo size={42} priority />
+            <span className="flex flex-col">
+              <span className="font-display text-xl font-semibold leading-none tracking-tight text-ivory transition-colors group-hover:text-gold sm:text-2xl">
+                {RESTAURANT_PROFILE.name}
+              </span>
+              <span className="mt-1 font-tamil text-[11px] leading-none tracking-wide text-peach-glow">
+                {RESTAURANT_PROFILE.tamilName} · {RESTAURANT_PROFILE.tagline}
+              </span>
             </span>
           </Link>
 
@@ -124,7 +128,7 @@ export function Header() {
             <button
               type="button"
               onClick={() => openReservation('garden-lawn')}
-              className="inline-flex min-h-[44px] items-center rounded-sm bg-gold px-3.5 py-2 font-sans text-xs font-semibold tracking-wide text-forest-deep transition-colors hover:bg-gold-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ivory"
+              className="inline-flex min-h-[44px] items-center rounded-sm bg-gold px-3.5 py-2 font-sans text-xs font-semibold tracking-wide text-obsidian transition-colors hover:bg-gold-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ivory"
             >
               Reserve
             </button>

@@ -6,6 +6,7 @@ import { X } from 'lucide-react';
 import { RESTAURANT_PROFILE } from '@/data/restaurant';
 import type { NavLink } from '@/types';
 import { Button } from '@/components/ui/Button';
+import { BrandLogo } from '@/components/ui/BrandLogo';
 
 interface MobileNavProps {
   isOpen: boolean;
@@ -52,16 +53,19 @@ export function MobileNav({
       role="dialog"
       aria-modal="true"
       aria-label="Mobile navigation"
-      className="fixed inset-0 z-50 flex flex-col bg-forest-deep text-ivory lg:hidden"
+      className="fixed inset-0 z-50 flex flex-col bg-obsidian text-ivory lg:hidden"
     >
       <div className="flex h-16 items-center justify-between border-b border-gold/20 px-5 sm:px-8">
-        <div>
-          <span className="font-display text-xl font-semibold tracking-tight text-ivory">
-            {RESTAURANT_PROFILE.name}
-          </span>
-          <span className="ml-2 font-tamil text-xs text-gold">
-            {RESTAURANT_PROFILE.tamilName}
-          </span>
+        <div className="flex items-center gap-2.5">
+          <BrandLogo size={36} />
+          <div>
+            <span className="font-display text-xl font-semibold tracking-tight text-ivory">
+              {RESTAURANT_PROFILE.name}
+            </span>
+            <span className="ml-2 font-tamil text-xs text-peach-glow">
+              {RESTAURANT_PROFILE.tamilName}
+            </span>
+          </div>
         </div>
         <button
           ref={closeButtonRef}

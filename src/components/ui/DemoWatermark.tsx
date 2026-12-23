@@ -6,8 +6,8 @@ export function DemoWatermark({ className = '' }: DemoWatermarkProps) {
   return (
     <div
       aria-label="Demonstration proof mark: Demo for Thennan Cholai"
-      className={`pointer-events-none select-none opacity-35 ${className}`.trim()}
-      style={{ color: '#AAA69C' }}
+      className={`pointer-events-none select-none opacity-40 ${className}`.trim()}
+      style={{ color: '#8C7769' }}
     >
       <div className="inline-flex flex-col items-end text-right">
         <div className="mb-1 flex items-center gap-2">

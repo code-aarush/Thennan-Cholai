@@ -17,7 +17,7 @@ export const RESTAURANT_PROFILE: RestaurantProfile = {
   whatsappNumber: null,
   email: null,
   operatingHours: null,
-  logoUrl: null,
+  logoUrl: '/brand/thennan-cholai-logo.jpg',
   highlights: [
     'Outdoor Garden Dining',
     'Private Tent Seating',

@@ -35,6 +35,10 @@ const notoTamil = Noto_Sans_Tamil({
 export const metadata: Metadata = {
   title: `${RESTAURANT_PROFILE.name} (${RESTAURANT_PROFILE.tamilName}) — ${RESTAURANT_PROFILE.tagline}`,
   description: `Website demonstration for ${RESTAURANT_PROFILE.name} in ${RESTAURANT_PROFILE.city}: outdoor garden dining, private tent seating, traditional South Indian meals, and non-vegetarian specialties.`,
+  icons: {
+    icon: '/brand/thennan-cholai-logo.jpg',
+    apple: '/brand/thennan-cholai-logo.jpg',
+  },
 };
 
 export default function RootLayout({

@@ -143,7 +143,7 @@ export function HeroArrivalSection() {
         className="pointer-events-none absolute inset-0 transition-transform duration-500 ease-out"
         style={{
           background:
-            'radial-gradient(circle at 65% 38%, rgba(200, 155, 84, 0.18) 0%, rgba(200, 155, 84, 0) 55%)',
+            'radial-gradient(circle at 65% 38%, rgba(234, 144, 68, 0.17) 0%, rgba(234, 144, 68, 0) 55%)',
           transform: `translate3d(${pointer.x * 16}px, ${pointer.y * 12}px, 0)`,
         }}
       />

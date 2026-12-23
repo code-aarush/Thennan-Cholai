@@ -172,12 +172,12 @@ export function FireGallerySection() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="video-lightbox-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-forest-deep/92 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-obsidian/92 p-4 backdrop-blur-sm"
           onClick={(e) => {
             if (e.target === e.currentTarget) setActiveReel(null);
           }}
         >
-          <div className="relative flex w-full max-w-sm flex-col overflow-hidden rounded-lg border border-gold/35 bg-forest-deep text-ivory shadow-2xl">
+          <div className="relative flex w-full max-w-sm flex-col overflow-hidden rounded-lg border border-gold/35 bg-obsidian text-ivory shadow-2xl">
             <div className="flex items-center justify-between border-b border-gold/20 px-4 py-3">
               <div>
                 <h3

@@ -2,19 +2,25 @@ import Link from 'next/link';
 import { ExternalLink, MapPin } from 'lucide-react';
 import { FOOTER_LINKS, RESTAURANT_PROFILE } from '@/data/restaurant';
 import { Container } from '@/components/ui/Container';
+import { BrandLogo } from '@/components/ui/BrandLogo';
 
 export function Footer() {
   return (
-    <footer className="border-t border-gold/20 bg-forest-deep text-ivory">
+    <footer className="border-t border-gold/20 bg-obsidian text-ivory">
       <Container className="py-12 md:py-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
           <div className="space-y-3">
-            <p className="font-display text-2xl font-semibold tracking-tight text-ivory">
-              {RESTAURANT_PROFILE.name}
-            </p>
-            <p className="font-tamil text-sm text-gold">
-              {RESTAURANT_PROFILE.tamilName} · {RESTAURANT_PROFILE.tagline}
-            </p>
+            <div className="flex items-center gap-3.5">
+              <BrandLogo size={68} />
+              <div>
+                <p className="font-display text-2xl font-semibold tracking-tight text-ivory">
+                  {RESTAURANT_PROFILE.name}
+                </p>
+                <p className="font-tamil text-sm text-peach-glow">
+                  {RESTAURANT_PROFILE.tamilName} · {RESTAURANT_PROFILE.tagline}
+                </p>
+              </div>
+            </div>
             <p className="text-sm text-ivory-muted">
               {RESTAURANT_PROFILE.category}
             </p>

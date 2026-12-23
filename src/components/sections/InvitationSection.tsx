@@ -15,7 +15,7 @@ export function InvitationSection() {
   return (
     <section id="act-invitation" aria-label="The Invitation & Location">
       {/* Reservation Banner */}
-      <div className="relative overflow-hidden bg-forest-deep py-20 text-ivory md:py-28">
+      <div className="relative overflow-hidden bg-obsidian py-20 text-ivory md:py-28">
         <Image
           src="/media/photos/08-evening-palms.webp"
           alt="Evening coconut palms at Thennan Cholai"
@@ -25,7 +25,7 @@ export function InvitationSection() {
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-forest-deep/85 via-forest-deep/70 to-forest-deep/90"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-obsidian/85 via-obsidian/70 to-obsidian/90"
         />
 
         <Container size="narrow" className="relative z-10 text-center">

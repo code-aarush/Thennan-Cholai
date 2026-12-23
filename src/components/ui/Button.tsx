@@ -29,7 +29,7 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   accent:
     'bg-burgundy text-ivory hover:bg-burgundy-hover focus-visible:ring-gold',
   gold:
-    'bg-gold text-forest-deep hover:bg-gold-hover focus-visible:ring-ivory',
+    'bg-gold text-obsidian hover:bg-gold-hover focus-visible:ring-ivory',
   outline:
     'border border-forest text-forest bg-transparent hover:bg-forest hover:text-ivory focus-visible:ring-burgundy',
   'outline-light':

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Calendar, CheckCircle2, Clock, Info, Users, X } from 'lucide-react';
 import { RESTAURANT_PROFILE } from '@/data/restaurant';
 import { Button } from '@/components/ui/Button';
+import { BrandLogo } from '@/components/ui/BrandLogo';
 import type { SeatingZone } from '@/components/reservation/ReservationContext';
 
 interface ReservationModalProps {
@@ -119,22 +120,25 @@ export function ReservationModal({
     >
       <div className="relative max-h-[92svh] w-full max-w-xl overflow-y-auto rounded-lg border border-gold/30 bg-cream text-charcoal shadow-2xl">
         {/* Top bar */}
-        <div className="flex items-start justify-between gap-4 border-b border-sand-border bg-forest px-6 py-5 text-ivory">
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="rounded-sm border border-gold/40 bg-gold/15 px-2 py-0.5 font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">
-                DEMO PREVIEW
-              </span>
-              <span className="font-tamil text-xs text-ivory-muted">
-                {RESTAURANT_PROFILE.tamilName}
-              </span>
+        <div className="flex items-start justify-between gap-4 border-b border-gold/25 bg-obsidian px-6 py-5 text-ivory">
+          <div className="flex items-center gap-3.5">
+            <BrandLogo size={44} />
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="rounded-sm border border-gold/40 bg-gold/15 px-2 py-0.5 font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">
+                  DEMO PREVIEW
+                </span>
+                <span className="font-tamil text-xs text-peach-glow">
+                  {RESTAURANT_PROFILE.tamilName}
+                </span>
+              </div>
+              <h2
+                id="reservation-modal-title"
+                className="mt-1.5 font-display text-2xl font-medium text-ivory sm:text-3xl"
+              >
+                Reserve Your Table
+              </h2>
             </div>
-            <h2
-              id="reservation-modal-title"
-              className="mt-2 font-display text-2xl font-medium text-ivory sm:text-3xl"
-            >
-              Reserve Your Table
-            </h2>
           </div>
           <button
             ref={closeRef}

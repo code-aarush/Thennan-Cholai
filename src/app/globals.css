@@ -3,24 +3,27 @@
 :root {
   --color-forest: #18362b;
   --color-forest-deep: #11261e;
-  --color-cream: #f9f6ed;
-  --color-sand: #efe9d8;
-  --color-sand-strong: #e4dac2;
-  --color-sand-border: #dcd3bc;
-  --color-burgundy: #7a2e3a;
-  --color-burgundy-hover: #63232d;
-  --color-gold: #c89b54;
-  --color-gold-hover: #b88a42;
-  --color-charcoal: #1f2421;
-  --color-muted: #4e5953;
-  --color-ivory: #f9f6ed;
-  --color-ivory-muted: #c9d3cd;
-  --color-veg: #2e6f40;
+  --color-obsidian: #120705;
+  --color-cream: #fdf5ec;
+  --color-sand: #f5e6d6;
+  --color-sand-strong: #ead6c0;
+  --color-sand-border: #e2cbb5;
+  --color-burgundy: #80210d;
+  --color-burgundy-hover: #661909;
+  --color-gold: #ea9044;
+  --color-gold-hover: #d47e35;
+  --color-peach-glow: #ffe8c2;
+  --color-charcoal: #23130e;
+  --color-muted: #5e473e;
+  --color-ivory: #fffdf9;
+  --color-ivory-muted: #d6c3b6;
+  --color-veg: #276238;
 }
 
 @theme inline {
   --color-forest: var(--color-forest);
   --color-forest-deep: var(--color-forest-deep);
+  --color-obsidian: var(--color-obsidian);
   --color-cream: var(--color-cream);
   --color-sand: var(--color-sand);
   --color-sand-strong: var(--color-sand-strong);
@@ -29,6 +32,7 @@
   --color-burgundy-hover: var(--color-burgundy-hover);
   --color-gold: var(--color-gold);
   --color-gold-hover: var(--color-gold-hover);
+  --color-peach-glow: var(--color-peach-glow);
   --color-charcoal: var(--color-charcoal);
   --color-muted: var(--color-muted);
   --color-ivory: var(--color-ivory);
