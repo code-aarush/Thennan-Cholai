@@ -1,12 +1,19 @@
-export type DietaryType = 'veg' | 'non-veg' | 'beverage-dessert';
+export type DietaryType = 'veg' | 'non-veg' | 'egg' | 'beverage-dessert';
 
-export type MenuSource = 'signage' | 'reel';
+export type MenuSource = 'printed-menu' | 'beverage-poster' | 'signage' | 'reel';
 
 export type MenuCategoryId =
-  | 'traditional-meals'
-  | 'biryani-non-veg'
-  | 'grill-wok'
-  | 'juices-desserts';
+  | 'soups'
+  | 'veg-starters'
+  | 'non-veg-starters'
+  | 'egg-varieties'
+  | 'tikka-tandoor'
+  | 'indian-breads'
+  | 'gravy'
+  | 'main-course'
+  | 'fried-rice-noodles'
+  | 'desserts-coolers'
+  | 'local-favorites';
 
 export interface MenuCategory {
   id: MenuCategoryId;
@@ -20,10 +27,13 @@ export interface MenuItem {
   categoryId: MenuCategoryId;
   dietary: DietaryType;
   source: MenuSource;
-  /** Unknown prices preserved as null until client confirmation */
   priceInr: number | null;
-  /** Unknown descriptions preserved as null until client confirmation */
+  priceLabel: string | null;
   description: string | null;
+  featuredOnHome?: boolean;
+  popularTag?: string;
+  moodTopLeft?: string;
+  moodBottomRight?: string;
   imageSrc?: string;
   imageAlt?: string;
 }
@@ -39,4 +49,3 @@ export interface MenuSpotlight {
   imageAlt: string;
   summary: string;
 }
-

@@ -17,6 +17,7 @@
   --color-muted: #5e473e;
   --color-ivory: #fffdf9;
   --color-ivory-muted: #d6c3b6;
+  --color-hairline-dark: #3e3e3e;
   --color-veg: #276238;
   --color-watermark: #8c7769;
 }
@@ -38,35 +39,83 @@
   --color-muted: var(--color-muted);
   --color-ivory: var(--color-ivory);
   --color-ivory-muted: var(--color-ivory-muted);
+  --color-hairline-dark: var(--color-hairline-dark);
   --color-veg: var(--color-veg);
   --color-watermark: var(--color-watermark);
 
   --font-display: var(--font-cormorant), Georgia, serif;
   --font-sans: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
-  --font-tamil: var(--font-noto-tamil), sans-serif;
+  --font-tamil: var(--font-noto-tamil), Georgia, serif;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
-@media (prefers-reduced-motion: reduce) {
+@layer base {
   html {
-    scroll-behavior: auto;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  input[type='checkbox']:not(:disabled),
+  input[type='radio']:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  [role='tab']:not([aria-disabled='true']) {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled,
+  textarea:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
   }
 }
 
-body {
-  background-color: var(--color-cream);
-  color: var(--color-charcoal);
-  font-family: var(--font-sans);
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
+.tabular-nums-data {
+  font-variant-numeric: tabular-nums;
 }
 
-h1,
-h2,
-h3 {
-  font-family: var(--font-display);
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

@@ -1,17 +1,21 @@
+import { CulinaryCollageSection } from '@/components/sections/CulinaryCollageSection';
+import { GuestVoicesSection } from '@/components/sections/GuestVoicesSection';
+import { HeritageVisionSection } from '@/components/sections/HeritageVisionSection';
 import { HeroArrivalSection } from '@/components/sections/HeroArrivalSection';
-import { GroveJourneySection } from '@/components/sections/GroveJourneySection';
+import { HorizontalTimelineSection } from '@/components/sections/HorizontalTimelineSection';
+import { PhotoMosaicSection } from '@/components/sections/PhotoMosaicSection';
 import { SpatialTableSection } from '@/components/sections/SpatialTableSection';
-import { FireGallerySection } from '@/components/sections/FireGallerySection';
-import { InvitationSection } from '@/components/sections/InvitationSection';
 
 export default function Home() {
   return (
-    <main className="flex flex-1 flex-col">
+    <main id="main-content" className="block w-full bg-cream">
       <HeroArrivalSection />
-      <GroveJourneySection />
+      <CulinaryCollageSection />
+      <HeritageVisionSection />
       <SpatialTableSection />
-      <FireGallerySection />
-      <InvitationSection />
+      <PhotoMosaicSection />
+      <HorizontalTimelineSection />
+      <GuestVoicesSection />
     </main>
   );
 }

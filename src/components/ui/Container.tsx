@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 
 interface ContainerProps {
   children: ReactNode;
-  size?: 'default' | 'narrow';
+  size?: 'default' | 'narrow' | 'wide';
   className?: string;
   as?: 'div' | 'section' | 'header' | 'footer';
 }
@@ -13,7 +13,12 @@ export function Container({
   className = '',
   as: Component = 'div',
 }: ContainerProps) {
-  const maxWidth = size === 'narrow' ? 'max-w-3xl' : 'max-w-7xl';
+  const maxWidth =
+    size === 'narrow'
+      ? 'max-w-3xl'
+      : size === 'wide'
+        ? 'max-w-[1360px]'
+        : 'max-w-[1280px]';
 
   return (
     <Component
@@ -23,4 +28,3 @@ export function Container({
     </Component>
   );
 }
-

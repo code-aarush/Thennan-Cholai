@@ -1,12 +1,17 @@
 'use client';
 
 import { useCallback, useRef, useState, type FormEvent } from 'react';
-import { Calendar, CheckCircle2, Clock, Info, Users, X } from 'lucide-react';
+import { CheckCircle2, MessageCircle, X } from 'lucide-react';
+import {
+  buildReservationMessage,
+  buildWhatsAppUrl,
+  formatSeatingZone,
+} from '@/lib/inquiries';
 import { RESTAURANT_PROFILE } from '@/data/restaurant';
 import { useDialogLifecycle } from '@/hooks/useDialogLifecycle';
-import { Button } from '@/components/ui/Button';
 import { BrandLogo } from '@/components/ui/BrandLogo';
-import type { SeatingZone } from '@/components/reservation/ReservationContext';
+import { Button } from '@/components/ui/Button';
+import type { SeatingZone } from '@/types';
 
 interface ReservationModalProps {
   isOpen: boolean;
@@ -18,15 +23,14 @@ interface FormErrors {
   name?: string;
   phone?: string;
   date?: string;
-  time?: string;
 }
 
 const TIME_SLOTS = [
-  '12:30 PM — Lunch',
-  '1:30 PM — Lunch',
-  '7:00 PM — Evening',
-  '8:00 PM — Evening',
-  '9:00 PM — Dinner',
+  '12:30 PM (Lunch)',
+  '1:30 PM (Lunch)',
+  '7:00 PM (Evening)',
+  '8:00 PM (Dinner)',
+  '9:00 PM (Dinner)',
 ] as const;
 
 export function ReservationModal({
@@ -44,12 +48,12 @@ export function ReservationModal({
   const [zoneOverride, setZoneOverride] = useState<SeatingZone | null>(null);
   const [notes, setNotes] = useState('');
   const [errors, setErrors] = useState<FormErrors>({});
-  const [submitted, setSubmitted] = useState(false);
+  const [submittedMsg, setSubmittedMsg] = useState<string | null>(null);
 
   const zone = zoneOverride ?? defaultZone;
 
   const handleResetAndClose = useCallback(() => {
-    setSubmitted(false);
+    setSubmittedMsg(null);
     setErrors({});
     setZoneOverride(null);
     onClose();
@@ -63,33 +67,26 @@ export function ReservationModal({
 
   if (!isOpen) return null;
 
-  const validate = (): FormErrors => {
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
     const next: FormErrors = {};
-    if (!name.trim() || name.trim().length < 2) {
-      next.name = 'Please enter the guest name (at least 2 characters).';
+    if (name.trim().length < 2) {
+      next.name = 'Please enter a guest name (at least 2 characters).';
     }
-    const digits = phone.replace(/\D/g, '');
-    if (digits.length < 10) {
+    if (phone.replace(/\D/g, '').length < 10) {
       next.phone = 'Please enter a valid 10-digit contact number.';
     }
     if (!date) {
       next.date = 'Please select a preferred date.';
     }
-    if (!time) {
-      next.time = 'Please choose a preferred dining time.';
-    }
-    return next;
-  };
-
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    const validationErrors = validate();
-    if (Object.keys(validationErrors).length > 0) {
-      setErrors(validationErrors);
+    if (Object.keys(next).length > 0) {
+      setErrors(next);
       return;
     }
     setErrors({});
-    setSubmitted(true);
+    setSubmittedMsg(
+      buildReservationMessage({ name, phone, date, time, guests, zone, notes })
+    );
   };
 
   return (
@@ -97,28 +94,22 @@ export function ReservationModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="reservation-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-forest-deep/85 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-obsidian/88 p-4"
       onClick={(e) => {
         if (e.target === e.currentTarget) handleResetAndClose();
       }}
     >
-      <div className="relative max-h-[92svh] w-full max-w-xl overflow-y-auto rounded-lg border border-gold/30 bg-cream text-charcoal shadow-2xl">
-        {/* Top bar */}
-        <div className="flex items-start justify-between gap-4 border-b border-gold/25 bg-obsidian px-6 py-5 text-ivory">
+      <div className="relative max-h-[92svh] w-full max-w-xl overflow-y-auto overscroll-contain border border-gold/35 bg-cream text-charcoal shadow-2xl">
+        <div className="flex items-start justify-between gap-4 border-b border-hairline-dark bg-obsidian px-6 py-5 text-ivory">
           <div className="flex items-center gap-3.5">
-            <BrandLogo size={44} />
+            <BrandLogo size={40} theme="dark" />
             <div>
-              <div className="flex items-center gap-2">
-                <span className="rounded-sm border border-gold/40 bg-gold/15 px-2 py-0.5 font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">
-                  DEMO PREVIEW
-                </span>
-                <span className="font-tamil text-xs text-peach-glow">
-                  {RESTAURANT_PROFILE.tamilName}
-                </span>
-              </div>
+              <p className="font-tamil text-xs text-peach-glow">
+                {RESTAURANT_PROFILE.tamilName} · Frontend Preview
+              </p>
               <h2
                 id="reservation-modal-title"
-                className="mt-1.5 font-display text-2xl font-medium text-ivory sm:text-3xl"
+                className="mt-1 font-display text-2xl font-medium text-ivory sm:text-3xl"
               >
                 Reserve Your Table
               </h2>
@@ -128,93 +119,70 @@ export function ReservationModal({
             ref={closeRef}
             type="button"
             onClick={handleResetAndClose}
-            aria-label="Close reservation modal"
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-sm text-ivory transition-colors hover:bg-ivory/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+            aria-label="Close reservation dialog"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-ivory/25 text-ivory transition-colors hover:border-gold hover:text-gold"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
 
         <div className="p-6 sm:p-8">
-          {submitted ? (
+          {submittedMsg ? (
             <div className="space-y-5 text-center">
-              <CheckCircle2
-                className="mx-auto h-12 w-12 text-veg"
-                aria-hidden="true"
-              />
+              <CheckCircle2 className="mx-auto h-12 w-12 text-veg" aria-hidden="true" />
               <div className="space-y-2">
-                <p className="font-sans text-xs font-semibold uppercase tracking-[0.2em] text-burgundy">
-                  Simulated Request Preview
-                </p>
-                <h3 className="font-display text-3xl font-medium text-forest">
-                  Thank you, {name}
+                <h3 className="font-display text-3xl font-medium text-charcoal">
+                  Ready for {name}
                 </h3>
-                <p className="text-sm leading-relaxed text-muted">
-                  Requested {guests} guest{guests === '1' ? '' : 's'} for{' '}
+                <p className="text-sm text-muted">
+                  {guests} guest{guests === '1' ? '' : 's'} on{' '}
                   <strong className="text-charcoal">{date}</strong> at{' '}
                   <strong className="text-charcoal">{time}</strong> (
-                  {zone === 'private-tent'
-                    ? 'Private Tent Pavilion'
-                    : zone === 'garden-lawn'
-                      ? 'Outdoor Garden Lawn'
-                      : 'No Seating Preference'}
-                  ).
+                  {formatSeatingZone(zone)}).
                 </p>
               </div>
-
-              <div className="rounded-md border border-sand-border bg-sand p-4 text-left text-xs leading-relaxed text-muted">
-                <strong className="text-forest">Demonstration Notice:</strong>{' '}
-                This is a frontend demonstration preview. No live reservation has
-                been transmitted or confirmed. In production, this form connects
-                to the restaurant&apos;s verified WhatsApp / booking desk.
-              </div>
-
-              <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:justify-center">
-                <Button
-                  type="button"
-                  variant="primary"
-                  onClick={() => setSubmitted(false)}
+              <p className="border border-sand-border bg-sand p-4 text-left text-xs leading-relaxed text-muted">
+                Frontend demo preview: no live reservation has been saved. Use
+                WhatsApp below to send directly to {RESTAURANT_PROFILE.phone}.
+              </p>
+              <div className="flex flex-wrap justify-center gap-3">
+                <a
+                  href={buildWhatsAppUrl(submittedMsg)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-burgundy px-6 font-sans text-sm font-medium text-ivory hover:bg-burgundy-hover"
                 >
-                  Edit Request
-                </Button>
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={handleResetAndClose}
-                >
-                  Close Preview
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  <span>Send on WhatsApp</span>
+                </a>
+                <Button variant="outline" onClick={handleResetAndClose}>
+                  Close
                 </Button>
               </div>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} noValidate className="space-y-4">
-              <div className="flex items-start gap-2.5 rounded-md border border-sand-border bg-sand/70 p-3 text-xs text-muted">
-                <Info
-                  className="mt-0.5 h-4 w-4 shrink-0 text-burgundy"
-                  aria-hidden="true"
-                />
-                <span>
-                  <strong>Sales Demonstration:</strong> Interactive preview only —
-                  submitted details are not sent to a live booking system.
-                </span>
-              </div>
+            <form onSubmit={handleSubmit} noValidate className="space-y-5">
+              <p className="text-xs leading-relaxed text-muted">
+                Frontend preview only. Submitting prepares a pre-filled WhatsApp
+                request for our Chinnavedampatti desk.
+              </p>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="res-name"
-                    className="mb-1 block font-sans text-xs font-semibold uppercase tracking-[0.14em] text-forest"
+                    className="mb-1 block font-sans text-xs font-medium uppercase tracking-[0.14em] text-burgundy"
                   >
                     Guest Name *
                   </label>
                   <input
                     id="res-name"
                     type="text"
+                    autoComplete="name"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="e.g., Karthik"
-                    aria-invalid={Boolean(errors.name)}
-                    className="min-h-[44px] w-full rounded-sm border border-sand-border bg-white px-3.5 py-2 text-sm text-charcoal focus:border-forest focus:outline-none focus:ring-1 focus:ring-forest"
+                    placeholder="Your name"
+                    className="min-h-[44px] w-full border-b border-charcoal/35 bg-transparent py-2 text-sm text-charcoal focus:border-burgundy focus:outline-none"
                   />
                   {errors.name ? (
                     <p className="mt-1 text-xs text-burgundy">{errors.name}</p>
@@ -224,18 +192,18 @@ export function ReservationModal({
                 <div>
                   <label
                     htmlFor="res-phone"
-                    className="mb-1 block font-sans text-xs font-semibold uppercase tracking-[0.14em] text-forest"
+                    className="mb-1 block font-sans text-xs font-medium uppercase tracking-[0.14em] text-burgundy"
                   >
-                    Phone Number *
+                    Phone *
                   </label>
                   <input
                     id="res-phone"
                     type="tel"
+                    autoComplete="tel"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="10-digit mobile number"
-                    aria-invalid={Boolean(errors.phone)}
-                    className="min-h-[44px] w-full rounded-sm border border-sand-border bg-white px-3.5 py-2 text-sm text-charcoal focus:border-forest focus:outline-none focus:ring-1 focus:ring-forest"
+                    className="min-h-[44px] w-full border-b border-charcoal/35 bg-transparent py-2 text-sm text-charcoal focus:border-burgundy focus:outline-none"
                   />
                   {errors.phone ? (
                     <p className="mt-1 text-xs text-burgundy">{errors.phone}</p>
@@ -247,9 +215,8 @@ export function ReservationModal({
                 <div>
                   <label
                     htmlFor="res-date"
-                    className="mb-1 flex items-center gap-1.5 font-sans text-xs font-semibold uppercase tracking-[0.14em] text-forest"
+                    className="mb-1 block font-sans text-xs font-medium uppercase tracking-[0.14em] text-burgundy"
                   >
-                    <Calendar className="h-3.5 w-3.5 text-burgundy" aria-hidden="true" />
                     Date *
                   </label>
                   <input
@@ -257,27 +224,24 @@ export function ReservationModal({
                     type="date"
                     value={date}
                     onChange={(e) => setDate(e.target.value)}
-                    aria-invalid={Boolean(errors.date)}
-                    className="min-h-[44px] w-full rounded-sm border border-sand-border bg-white px-3 py-2 text-sm text-charcoal focus:border-forest focus:outline-none focus:ring-1 focus:ring-forest"
+                    className="min-h-[44px] w-full border-b border-charcoal/35 bg-transparent py-2 text-sm text-charcoal focus:border-burgundy focus:outline-none"
                   />
                   {errors.date ? (
                     <p className="mt-1 text-xs text-burgundy">{errors.date}</p>
                   ) : null}
                 </div>
-
                 <div>
                   <label
                     htmlFor="res-time"
-                    className="mb-1 flex items-center gap-1.5 font-sans text-xs font-semibold uppercase tracking-[0.14em] text-forest"
+                    className="mb-1 block font-sans text-xs font-medium uppercase tracking-[0.14em] text-burgundy"
                   >
-                    <Clock className="h-3.5 w-3.5 text-burgundy" aria-hidden="true" />
-                    Time *
+                    Time
                   </label>
                   <select
                     id="res-time"
                     value={time}
                     onChange={(e) => setTime(e.target.value)}
-                    className="min-h-[44px] w-full rounded-sm border border-sand-border bg-white px-3 py-2 text-sm text-charcoal focus:border-forest focus:outline-none focus:ring-1 focus:ring-forest"
+                    className="min-h-[44px] w-full border-b border-charcoal/35 bg-transparent py-2 text-sm text-charcoal focus:border-burgundy focus:outline-none"
                   >
                     {TIME_SLOTS.map((slot) => (
                       <option key={slot} value={slot}>
@@ -286,20 +250,18 @@ export function ReservationModal({
                     ))}
                   </select>
                 </div>
-
                 <div>
                   <label
                     htmlFor="res-guests"
-                    className="mb-1 flex items-center gap-1.5 font-sans text-xs font-semibold uppercase tracking-[0.14em] text-forest"
+                    className="mb-1 block font-sans text-xs font-medium uppercase tracking-[0.14em] text-burgundy"
                   >
-                    <Users className="h-3.5 w-3.5 text-burgundy" aria-hidden="true" />
                     Guests
                   </label>
                   <select
                     id="res-guests"
                     value={guests}
                     onChange={(e) => setGuests(e.target.value)}
-                    className="min-h-[44px] w-full rounded-sm border border-sand-border bg-white px-3 py-2 text-sm text-charcoal focus:border-forest focus:outline-none focus:ring-1 focus:ring-forest"
+                    className="min-h-[44px] w-full border-b border-charcoal/35 bg-transparent py-2 text-sm text-charcoal focus:border-burgundy focus:outline-none"
                   >
                     {['1', '2', '3', '4', '5', '6', '8', '10+'].map((n) => (
                       <option key={n} value={n}>
@@ -311,25 +273,27 @@ export function ReservationModal({
               </div>
 
               <div>
-                <span className="mb-1.5 block font-sans text-xs font-semibold uppercase tracking-[0.14em] text-forest">
-                  Seating Atmosphere
+                <span className="mb-2 block font-sans text-xs font-medium uppercase tracking-[0.14em] text-burgundy">
+                  Seating Zone
                 </span>
-                <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                <div className="flex flex-wrap gap-2">
                   {(
                     [
                       { id: 'garden-lawn', label: 'Garden Lawn' },
                       { id: 'private-tent', label: 'Private Tent' },
+                      { id: 'group-tent', label: 'Group Tent' },
                       { id: 'no-preference', label: 'No Preference' },
                     ] as const
                   ).map((option) => (
                     <button
                       key={option.id}
                       type="button"
+                      aria-pressed={zone === option.id}
                       onClick={() => setZoneOverride(option.id)}
-                      className={`min-h-[44px] rounded-sm border px-3 py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
+                      className={`min-h-[44px] rounded-full border px-4 font-sans text-xs font-medium transition-colors ${
                         zone === option.id
-                          ? 'border-forest bg-forest text-ivory'
-                          : 'border-sand-border bg-sand/50 text-forest hover:bg-sand'
+                          ? 'border-burgundy bg-burgundy text-ivory'
+                          : 'border-charcoal/25 text-charcoal hover:border-burgundy hover:text-burgundy'
                       }`}
                     >
                       {option.label}
@@ -341,30 +305,26 @@ export function ReservationModal({
               <div>
                 <label
                   htmlFor="res-notes"
-                  className="mb-1 block font-sans text-xs font-semibold uppercase tracking-[0.14em] text-forest"
+                  className="mb-1 block font-sans text-xs font-medium uppercase tracking-[0.14em] text-burgundy"
                 >
-                  Optional Notes
+                  Notes (Optional)
                 </label>
                 <textarea
                   id="res-notes"
                   rows={2}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  placeholder="Family celebration, high-chair request, or dietary note..."
-                  className="w-full rounded-sm border border-sand-border bg-white px-3.5 py-2 text-sm text-charcoal focus:border-forest focus:outline-none focus:ring-1 focus:ring-forest"
+                  placeholder="Celebration, high-chair, or seating note..."
+                  className="w-full border-b border-charcoal/35 bg-transparent py-2 text-sm text-charcoal focus:border-burgundy focus:outline-none"
                 />
               </div>
 
-              <div className="flex flex-col-reverse gap-3 pt-2 sm:flex-row sm:justify-end">
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={handleResetAndClose}
-                >
+              <div className="flex flex-wrap justify-end gap-3 pt-2">
+                <Button variant="outline" onClick={handleResetAndClose}>
                   Cancel
                 </Button>
-                <Button type="submit" variant="accent">
-                  Preview Booking Request
+                <Button type="submit" variant="primary">
+                  Prepare Request
                 </Button>
               </div>
             </form>
