@@ -18,7 +18,7 @@ export function HeroArrivalSection() {
   const stageRef = useRef<HTMLElement>(null);
   const bgRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
-  const pointer = usePointerParallax(stageRef, true);
+  usePointerParallax(stageRef, true);
   const reducedMotion = useReducedMotion();
   const { openReservation } = useReservation();
 
@@ -110,23 +110,28 @@ export function HeroArrivalSection() {
       className="relative flex min-h-[100svh] w-full items-end overflow-hidden bg-forest-deep pt-24 pb-12 text-ivory sm:pb-16 lg:items-center lg:pb-20"
       style={{ perspective: '1200px' }}
     >
-      {/* Layer 0: Deep Garden Background */}
+      {/* Layer 0: Deep Garden Background (GSAP transform kept on outer ref, pointer parallax on inner wrapper) */}
       <div
         ref={bgRef}
         data-hero-bg
-        className="pointer-events-none absolute inset-[-3%] transition-transform duration-300 ease-out"
-        style={{
-          transform: `translate3d(${pointer.x * -12}px, ${pointer.y * -10}px, 0) scale(1.04)`,
-        }}
+        className="pointer-events-none absolute inset-[-3%]"
       >
-        <Image
-          src="/media/photos/01-garden-at-night.webp"
-          alt="Illuminated outdoor coconut-grove dining garden at Thennan Cholai at night"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center"
-        />
+        <div
+          className="relative h-full w-full transition-transform duration-300 ease-out"
+          style={{
+            transform:
+              'translate3d(calc(var(--px, 0) * -12px), calc(var(--py, 0) * -10px), 0)',
+          }}
+        >
+          <Image
+            src="/media/photos/01-garden-at-night.webp"
+            alt="Illuminated outdoor coconut-grove dining garden at Thennan Cholai at night"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+        </div>
       </div>
 
       {/* Layer 1: Directional Canopy Scrim & Warm Lantern Ambient Glow */}
@@ -144,7 +149,8 @@ export function HeroArrivalSection() {
         style={{
           background:
             'radial-gradient(circle at 65% 38%, rgba(234, 144, 68, 0.17) 0%, rgba(234, 144, 68, 0) 55%)',
-          transform: `translate3d(${pointer.x * 16}px, ${pointer.y * 12}px, 0)`,
+          transform:
+            'translate3d(calc(var(--px, 0) * 16px), calc(var(--py, 0) * 12px), 0)',
         }}
       />
 
@@ -154,7 +160,8 @@ export function HeroArrivalSection() {
         viewBox="0 0 320 320"
         className="pointer-events-none absolute -top-10 -left-10 hidden h-64 w-64 text-forest-deep/75 transition-transform duration-300 ease-out md:block lg:h-80 lg:w-80"
         style={{
-          transform: `translate3d(${pointer.x * 20}px, ${pointer.y * 16}px, 0)`,
+          transform:
+            'translate3d(calc(var(--px, 0) * 20px), calc(var(--py, 0) * 16px), 0)',
         }}
       >
         <path
@@ -165,9 +172,10 @@ export function HeroArrivalSection() {
       <svg
         aria-hidden="true"
         viewBox="0 0 320 320"
-        className="pointer-events-none absolute -top-8 -right-10 hidden h-64 w-64 -scale-x-100 text-forest-deep/70 transition-transform duration-300 ease-out md:block lg:h-80 lg:w-80"
+        className="pointer-events-none absolute -top-8 -right-10 hidden h-64 w-64 text-forest-deep/70 transition-transform duration-300 ease-out md:block lg:h-80 lg:w-80"
         style={{
-          transform: `scaleX(-1) translate3d(${pointer.x * -22}px, ${pointer.y * 18}px, 0)`,
+          transform:
+            'scaleX(-1) translate3d(calc(var(--px, 0) * -22px), calc(var(--py, 0) * 18px), 0)',
         }}
       >
         <path
@@ -178,13 +186,14 @@ export function HeroArrivalSection() {
 
       {/* Layer 3: Dimensional Typography & Brass Framing Plane */}
       <Container className="relative z-10">
-        <div
-          ref={contentRef}
-          className="relative max-w-3xl border-l border-gold/45 pl-5 transition-transform duration-300 ease-out sm:pl-8"
-          style={{
-            transform: `rotateX(${pointer.y * -1.8}deg) rotateY(${pointer.x * 2.2}deg)`,
-          }}
-        >
+        <div ref={contentRef} className="relative max-w-3xl">
+          <div
+            className="border-l border-gold/45 pl-5 transition-transform duration-300 ease-out sm:pl-8"
+            style={{
+              transform:
+                'rotateX(calc(var(--py, 0) * -1.8deg)) rotateY(calc(var(--px, 0) * 2.2deg))',
+            }}
+          >
           <div
             data-hero-badge
             className="mb-4 inline-flex items-center gap-2 rounded-sm border border-gold/35 bg-forest-deep/65 px-3 py-1.5 backdrop-blur-xs"
@@ -241,6 +250,7 @@ export function HeroArrivalSection() {
             >
               Reserve a Table
             </Button>
+          </div>
           </div>
         </div>
 

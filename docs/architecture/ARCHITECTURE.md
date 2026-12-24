@@ -17,7 +17,7 @@ src/
 │   ├── sections/        # Acts 01–05 homepage editorial bands
 │   └── ui/              # Badge, BrandLogo, Button, Container, DemoWatermark, Reveal, SectionHeading
 ├── data/                # Centralised restaurant, menu, and media truth (src/data/*.ts)
-├── hooks/               # useDialogLifecycle, usePointerParallax, useReducedMotion
+├── hooks/               # useDialogLifecycle, usePointerParallax (CSS vars), useReducedMotion
 └── types/               # Strict TypeScript domain interfaces (src/types/*.ts)
 ```
 
@@ -27,8 +27,10 @@ src/
 
 ## 4. Media Handling Strategy
 - **Source Archive:** `Thennan_Cholai_Media/` (local gitignored archive) and `reference-media/Logo/logo..jpg` remain untouched.
-- **Runtime Serving:** Served from `public/media/` and `public/brand/` via Next.js `<Image>` (`priority` only on hero/header logo) and `<video preload="none" playsInline controls>`.
+- **Runtime Serving:** Served from `public/media/` and `public/brand/` via Next.js `<Image>` (`priority` only on hero/header logo) and `<video preload="none" playsInline controls>` with graceful `onError` fallback.
 
 ## 5. Routing Strategy
-- **Active Route:** `/` — 5-act interactive **Enter the Grove** demonstration (`#act-arrival`, `#act-grove`, `#act-table`, `#act-fire`, `#act-invitation`) + interactive `ReservationModal`.
-- **Planned Future Routes (Phases 4–7):** `/menu`, `/reserve`, `/gallery`, `/contact` once full client content is confirmed.
+- **Current Baseline Route on Disk:** `/` — pre-recreation 5-act interactive prototype (`#act-arrival`, `#act-grove`, `#act-table`, `#act-fire`, `#act-invitation`) + `ReservationModal`.
+- **Target Reference Recreation Architecture ([`implementation_plan.md`](../../implementation_plan.md) Phases 03–12):**
+  - `/` (`Hero` pinned kolam video portal → Asymmetric Culinary Collage → Heritage Story & Dark Vision → Centered Dish Carousel → `2+4+4` Mosaic → Horizontal Storytelling Timeline → Guest Voices → Symmetrical Footer)
+  - Multi-page destinations: `/about`, `/menu`, `/gallery`, `/contact`, and `/reserve` / `/inquiries` (built strictly sequentially per Phases 03–12 after Phase 01–02 asset/token gates complete).

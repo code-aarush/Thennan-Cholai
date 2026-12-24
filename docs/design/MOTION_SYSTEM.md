@@ -9,7 +9,7 @@
 | :--- | :--- | :--- |
 | **GSAP + ScrollTrigger** | Staggered entrance timeline, scroll handoff, and desktop pinned Day-to-Dusk grove sequence (`gsap.context()` + `gsap.matchMedia()`) | `HeroArrivalSection`, `GroveJourneySection` |
 | **CSS 3D (`perspective`, `translate3d`, `rotateX/Y`)** | Hardware-accelerated spatial depth and interactive dish card tilt | `HeroArrivalSection`, `SpatialTableSection` |
-| **Pointer Parallax Hook (`usePointerParallax`)** | Smooth damped `-1 → 1` cursor offset (desktop fine-pointer only) | `HeroArrivalSection`, `SpatialTableSection` |
+| **Pointer Parallax Hook (`usePointerParallax`)** | Smooth damped `-1 → 1` CSS custom properties (`--px`, `--py`) updated via `requestAnimationFrame` with zero React re-renders (desktop fine-pointer only) | `HeroArrivalSection`, `SpatialTableSection` |
 | **IntersectionObserver (`Reveal`)** | One-shot staggered editorial entrance reveals (`translateY` + `opacity`) | `InvitationSection` |
 
 ---

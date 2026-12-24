@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu } from 'lucide-react';
@@ -26,6 +26,8 @@ export function Header() {
   const [scrollRatio, setScrollRatio] = useState(0);
   const [activeSection, setActiveSection] = useState('act-arrival');
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const closeMobile = useCallback(() => setMobileOpen(false), []);
 
   useEffect(() => {
     const onScroll = () => {
@@ -159,7 +161,7 @@ export function Header() {
 
       <MobileNav
         isOpen={mobileOpen}
-        onClose={() => setMobileOpen(false)}
+        onClose={closeMobile}
         onReserve={() => openReservation('garden-lawn')}
         links={PRIMARY_NAV_LINKS}
         activeSection={activeSection}

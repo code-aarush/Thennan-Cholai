@@ -18,6 +18,7 @@
   --color-ivory: #fffdf9;
   --color-ivory-muted: #d6c3b6;
   --color-veg: #276238;
+  --color-watermark: #8c7769;
 }
 
 @theme inline {
@@ -38,6 +39,7 @@
   --color-ivory: var(--color-ivory);
   --color-ivory-muted: var(--color-ivory-muted);
   --color-veg: var(--color-veg);
+  --color-watermark: var(--color-watermark);
 
   --font-display: var(--font-cormorant), Georgia, serif;
   --font-sans: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;

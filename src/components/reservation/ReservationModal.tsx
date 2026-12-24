@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState, type FormEvent } from 'react';
+import { useCallback, useRef, useState, type FormEvent } from 'react';
 import { Calendar, CheckCircle2, Clock, Info, Users, X } from 'lucide-react';
 import { RESTAURANT_PROFILE } from '@/data/restaurant';
 import { useDialogLifecycle } from '@/hooks/useDialogLifecycle';
@@ -48,9 +48,16 @@ export function ReservationModal({
 
   const zone = zoneOverride ?? defaultZone;
 
+  const handleResetAndClose = useCallback(() => {
+    setSubmitted(false);
+    setErrors({});
+    setZoneOverride(null);
+    onClose();
+  }, [onClose]);
+
   useDialogLifecycle({
     isOpen,
-    onClose,
+    onClose: handleResetAndClose,
     initialFocusRef: closeRef,
   });
 
@@ -83,13 +90,6 @@ export function ReservationModal({
     }
     setErrors({});
     setSubmitted(true);
-  };
-
-  const handleResetAndClose = () => {
-    setSubmitted(false);
-    setErrors({});
-    setZoneOverride(null);
-    onClose();
   };
 
   return (

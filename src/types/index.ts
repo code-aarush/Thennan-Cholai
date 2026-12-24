@@ -7,10 +7,5 @@ export type {
   MenuSource,
   MenuSpotlight,
 } from './menu';
-export type {
-  GalleryCategory,
-  GalleryItem,
-  MediaAsset,
-  MediaAssetKind,
-} from './media';
+export type { MediaAsset, MediaAssetKind } from './media';
 

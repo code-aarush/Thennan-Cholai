@@ -1,7 +1,7 @@
 # Theme Context — Preserved External & Teammate Research
 
-> **Status:** **RESEARCH / REFERENCE ONLY** — Preserved verbatim from teammate commit `21340cf` (`Anush <anushwastaken@gmail.com>`).  
-> **Active Website Theme:** The active Thennan Cholai website continues to use the approved **Enter the Grove** palette (`Forest #18362B`, `Deep Canopy #11261E`, `Cream #F9F6ED`, `Sand #EFE9D8`, `Burgundy #7A2E3A`, `Gold #C89B54`, `Charcoal #1F2421`) documented in [`docs/DESIGN_SYSTEM.md`](../../DESIGN_SYSTEM.md).
+> **Status:** **SUPPORTING RESEARCH ARCHIVE** — Preserved verbatim from teammate commit `21340cf` (`Anush <anushwastaken@gmail.com>`). Used alongside [`REFERENCE_STORYBOARD.md`](../../architecture/REFERENCE_STORYBOARD.md) and [`DESIGN_SYSTEM.md`](../../design/DESIGN_SYSTEM.md) for the 15-phase Thennan Cholai recreation roadmap (`implementation_plan.md`).
+> **Brand Palette Baseline:** Official logo palette (`Temple Red #80210D`, `Saffron Gold #EA9044`, `Cream Peach #FFE8C2`, `Ivory-Peach #FDF5EC`, `Sand-Peach #F5E6D6`, `Obsidian-Crimson #120705`); see [`DESIGN_SYSTEM.md`](../../design/DESIGN_SYSTEM.md).
 
 ---
 

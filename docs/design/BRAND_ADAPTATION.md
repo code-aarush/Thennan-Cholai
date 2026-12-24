@@ -1,6 +1,6 @@
 # Brand Identity Adaptation — Thennan Cholai (தென்னஞ்சோலை)
 
-> **Purpose:** Documents how the official Thennan Cholai logo (`public/brand/thennan-cholai-logo.jpg`) and researched colour direction (`docs/research/rameshwaram-cafe/THEME_CONTEXT.md`) were integrated into the approved 5-act **Enter the Grove** homepage without redesigning its layout, composition, or interactions.
+> **Historical Provenance Note:** Documents how the official Thennan Cholai logo (`public/brand/thennan-cholai-logo.jpg`) and researched colour tokens (`docs/research/rameshwaram-cafe/THEME_CONTEXT.md`) were initially integrated into the `/` prototype (`9a3a148`). Under the 15-phase roadmap ([`implementation_plan.md`](../../implementation_plan.md)), Phases 02–12 preserve these adapted brand colours while transitioning the layout architecture, hero portal, horizontal timeline, and multi-page routes to match `reference-media/rameshwaramcafe-walkthrough.mp4` ([`REFERENCE_STORYBOARD.md`](../architecture/REFERENCE_STORYBOARD.md)).
 
 ---
 
@@ -12,14 +12,9 @@
   - Warm Ivory-Peach light canvas (`#FDF5EC`) & borderless soft Sand-Peach (`#F5E6D6`)
   - Deep Obsidian-Crimson dark anchor (`#120705`) for high-contrast (`18.6:1`) dark sections/footer
   - Teakwood primary ink (`#23130E`) and Stone secondary ink (`#5E473E`)
-- **Approved Foundation Retained (`04d666a` — Enter the Grove):**
-  - Coconut-canopy Forest Green (`#18362B` / `#11261E`) preserved for the nocturnal garden hero scrim and Act 03 canopy dining room so night-garden photography integrates naturally.
-  - Full 5-act homepage layout, GSAP entrance & pinned Day-to-Dusk transition, CSS 3D tilt, Dish Detail Modal, 9:16 video gallery + lightbox, `ReservationModal`, `DemoWatermark`, and `Cormorant Garamond` / `Plus Jakarta Sans` / `Noto Sans Tamil` typography.
-- **Rejected Reference Elements (Preserved in `docs/research/`, not applied to `src/`):**
-  - Rameshwaram-style 8-petal lotus video portal replacement of the hero
-  - Multi-page split replacing the 5-act narrative flow
-  - Co-branded *Ribu Social Welfare Club* liquor menu assets
-  - Rectangular boxy card borders or dot-tile overlays behind dark red text (`THEME_CONTEXT.md` contrast fix)
+- **Historical `9a3a148` Scope vs. Current Recreation Programme:**
+  - Commit `9a3a148` temporarily retained Forest Canopy (`#18362B` / `#11261E`) and the single-page 5-act baseline while adapting tokens. Phases 02–12 of [`implementation_plan.md`](../../implementation_plan.md) now execute the full walkthrough layout, original Thennan *sikku kolam* video portal (`Hero`), mosaic, horizontal timeline, and multi-page architecture (`/about`, `/menu`, `/gallery`, `/contact`, `/reserve`, `/inquiries`).
+  - **Still Excluded (Never Adopted):** Competitor Rameshwaram logos/photos/copy, boxed borders/dot-tile clutter, and unapproved co-branded liquor menu promotion without client confirmation.
 
 ---
 

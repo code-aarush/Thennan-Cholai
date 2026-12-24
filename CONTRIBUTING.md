@@ -27,7 +27,7 @@ Use concise, imperative [Conventional Commits](https://www.conventionalcommits.o
 
 ## 3. Code & Content Conventions
 - **TypeScript Strict Mode:** Avoid `any`; define domain types in `src/types/` and centralise content in `src/data/`.
-- **Design System:** Follow [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md) (`Forest #18362B`, `Deep Canopy #11261E`, `Cream #F9F6ED`, `Sand #EFE9D8`, `Burgundy #7A2E3A`, `Gold #C89B54`, `Charcoal #1F2421`).
+- **Design System:** Follow [`docs/design/DESIGN_SYSTEM.md`](./docs/design/DESIGN_SYSTEM.md) (`Temple Red #80210D`, `Saffron Gold #EA9044`, `Cream Peach #FFE8C2`, `Ivory-Peach #FDF5EC`, `Sand-Peach #F5E6D6`, `Forest #18362B`, `Deep Forest #11261E`, `Obsidian-Crimson #120705`, `Teakwood Ink #23130E`, `Stone Ink #5E473E`).
 - **Content Integrity:** Never fabricate menu prices, dish descriptions, reviews, ratings, addresses, or phone numbers. Preserve unknown fields as `null` or explicit pending placeholders.
 - **Media:** Use genuine local assets in `public/media/`. Do not introduce generic stock photography.
 
@@ -36,12 +36,12 @@ Use concise, imperative [Conventional Commits](https://www.conventionalcommits.o
 ## 4. Pull Request & Review Workflow
 1. Pull the latest `main` branch and create your feature branch.
 2. Implement changes in small, coherent increments.
-3. Update `context.md`, `implementation_plan.md`, or `docs/DECISIONS.md` if architectural decisions or milestone statuses change.
+3. Update `context.md`, `implementation_plan.md`, or `docs/architecture/DECISIONS.md` if architectural decisions or milestone statuses change.
 4. Run all verification checks locally before pushing:
    ```bash
    npm run lint
    npm run typecheck
    npm run build
    ```
-5. Push your branch and open a Pull Request using `.github/PULL_REQUEST_TEMPLATE.md`.
+5. Push your branch and open a Pull Request detailing summary, tests run, responsive checks, and known limitations.
 6. Obtain at least one peer review before merging into `main`.

@@ -3,6 +3,7 @@
 import { useCallback, useRef, useState } from 'react';
 import Image from 'next/image';
 import {
+  AlertCircle,
   ChevronLeft,
   ChevronRight,
   ExternalLink,
@@ -19,10 +20,19 @@ export function FireGallerySection() {
   const trackRef = useRef<HTMLDivElement>(null);
   const closeVideoRef = useRef<HTMLButtonElement>(null);
   const [activeReel, setActiveReel] = useState<MediaAsset | null>(null);
+  const [videoError, setVideoError] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const dragState = useRef({ startX: 0, scrollLeft: 0, moved: false });
 
-  const closeLightbox = useCallback(() => setActiveReel(null), []);
+  const openReel = (reel: MediaAsset) => {
+    setVideoError(false);
+    setActiveReel(reel);
+  };
+
+  const closeLightbox = useCallback(() => {
+    setVideoError(false);
+    setActiveReel(null);
+  }, []);
 
   useDialogLifecycle({
     isOpen: activeReel !== null,
@@ -54,6 +64,9 @@ export function FireGallerySection() {
 
   const handlePointerUp = () => {
     setIsDragging(false);
+    window.requestAnimationFrame(() => {
+      dragState.current.moved = false;
+    });
   };
 
   return (
@@ -108,8 +121,9 @@ export function FireGallerySection() {
             >
               <button
                 type="button"
-                onClick={() => {
-                  if (!dragState.current.moved) setActiveReel(reel);
+                onClick={(e) => {
+                  if (e.detail === 0 || !dragState.current.moved) openReel(reel);
+                  dragState.current.moved = false;
                 }}
                 aria-label={`Play reel: ${reel.title} (${reel.durationSeconds}s)`}
                 className="relative block aspect-[9/16] w-full overflow-hidden rounded-lg border border-sand-border bg-forest-deep text-left transition-transform duration-300 ease-out hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burgundy"
@@ -163,7 +177,7 @@ export function FireGallerySection() {
           aria-labelledby="video-lightbox-title"
           className="fixed inset-0 z-50 flex items-center justify-center bg-obsidian/92 p-4 backdrop-blur-sm"
           onClick={(e) => {
-            if (e.target === e.currentTarget) setActiveReel(null);
+            if (e.target === e.currentTarget) closeLightbox();
           }}
         >
           <div className="relative flex w-full max-w-sm flex-col overflow-hidden rounded-lg border border-gold/35 bg-obsidian text-ivory shadow-2xl">
@@ -182,7 +196,7 @@ export function FireGallerySection() {
               <button
                 ref={closeVideoRef}
                 type="button"
-                onClick={() => setActiveReel(null)}
+                onClick={closeLightbox}
                 aria-label="Close video player"
                 className="inline-flex h-10 w-10 items-center justify-center rounded-sm text-ivory transition-colors hover:bg-ivory/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
               >
@@ -191,16 +205,51 @@ export function FireGallerySection() {
             </div>
 
             <div className="relative aspect-[9/16] w-full bg-black">
-              <video
-                key={activeReel.src}
-                src={activeReel.src}
-                poster={activeReel.posterSrc}
-                controls
-                autoPlay
-                playsInline
-                preload="metadata"
-                className="h-full w-full object-contain"
-              />
+              {videoError ? (
+                <div className="relative flex h-full w-full flex-col items-center justify-center p-6 text-center">
+                  {activeReel.posterSrc ? (
+                    <Image
+                      src={activeReel.posterSrc}
+                      alt={activeReel.alt}
+                      fill
+                      sizes="384px"
+                      className="object-cover opacity-30"
+                    />
+                  ) : null}
+                  <div className="relative z-10 space-y-3 rounded-md border border-gold/30 bg-obsidian/90 p-5">
+                    <AlertCircle
+                      className="mx-auto h-8 w-8 text-gold"
+                      aria-hidden="true"
+                    />
+                    <p className="text-sm font-medium text-ivory">
+                      Unable to play video in this browser.
+                    </p>
+                    {activeReel.instagramUrl ? (
+                      <a
+                        href={activeReel.instagramUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-sm bg-gold px-4 py-2 text-xs font-semibold text-obsidian hover:bg-gold-hover"
+                      >
+                        Watch on Instagram
+                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    ) : null}
+                  </div>
+                </div>
+              ) : (
+                <video
+                  key={activeReel.src}
+                  src={activeReel.src}
+                  poster={activeReel.posterSrc}
+                  controls
+                  autoPlay
+                  playsInline
+                  preload="metadata"
+                  onError={() => setVideoError(true)}
+                  className="h-full w-full object-contain"
+                />
+              )}
             </div>
 
             {activeReel.instagramUrl ? (

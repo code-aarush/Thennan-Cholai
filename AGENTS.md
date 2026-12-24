@@ -12,7 +12,7 @@ Welcome to the **Thennan Cholai (தென்னஞ்சோலை)** restaurant
 - **Minimal Dependencies:** Avoid adding new packages unless clearly justified. Use Tailwind CSS, `lucide-react`, and native web APIs first.
 - **Core Quality Pillars:** Visual quality, performance, accessibility (WCAG AA, semantic HTML, keyboard navigation), and long-term maintainability are non-negotiable.
 - **Scope Discipline:** Do not introduce databases, authentication, payments, admin dashboards, or real backend reservation systems in this demo phase.
-- **Design Governance:** The active approved theme is **Enter the Grove** (`docs/DESIGN_SYSTEM.md`). External research under `docs/research/rameshwaram-cafe/` (indexed in `docs/RESEARCH_KNOWLEDGE_INDEX.md`) is inspiration only and must **not** overwrite the active design without explicit owner approval.
+- **Design & Programme Governance:** The controlling project objective is recreating the experience demonstrated in `reference-media/rameshwaramcafe-walkthrough.mp4` (specified in [`docs/architecture/REFERENCE_STORYBOARD.md`](./docs/architecture/REFERENCE_STORYBOARD.md)) translated faithfully into Thennan Cholai's official logo, adapted editorial palette ([`docs/design/DESIGN_SYSTEM.md`](./docs/design/DESIGN_SYSTEM.md)), and genuine local media. Follow the strict 15-phase sequence and Phase Execution Protocol in [`implementation_plan.md`](./implementation_plan.md). Never copy competitor assets, logos, copy, reviews, contacts, or source code.
 
 ## Media & Content Integrity
 - **Preserve Client Media:** Never modify, delete, rename, or compress files inside `Thennan_Cholai_Media/`. Serve web-ready copies from `public/media/` when implementing UI features.
@@ -25,7 +25,7 @@ Welcome to the **Thennan Cholai (தென்னஞ்சோலை)** restaurant
   - `npm run lint`
   - `npm run typecheck`
   - `npm run build`
-- Update `context.md`, `implementation_plan.md`, and `docs/DECISIONS.md` whenever meaningful architectural decisions or milestone statuses change.
+- Update `context.md`, `implementation_plan.md`, and `docs/architecture/DECISIONS.md` whenever meaningful architectural decisions or milestone statuses change.
 - Report incomplete work, failed checks, or missing client information honestly.
 
 <!-- BEGIN:nextjs-agent-rules -->

@@ -16,7 +16,7 @@ export function BrandLogo({
 
   return (
     <span
-      className={`inline-flex shrink-0 overflow-hidden rounded-sm border border-gold/40 bg-[#80210D] ${className}`.trim()}
+      className={`inline-flex shrink-0 overflow-hidden rounded-sm border border-gold/40 bg-burgundy ${className}`.trim()}
       style={{ width: size, height: size }}
     >
       <Image

@@ -1,6 +1,6 @@
-# Rameshwaram Cafe Research Knowledge Base
+# Rameshwaram Cafe Reference Knowledge Base
 
-> **Governance Notice:** All material in this directory is **external design research and competitive reference inspiration** collected in commit `21340cf`. It does **not** automatically supersede the approved **Enter the Grove** Thennan Cholai website implementation (`04d666a`). Any future adoption of patterns, colours, or layouts from this research must be deliberate and explicitly approved.
+> **Governance Notice:** This directory preserves the supporting reference research collected in commit `21340cf`. `reference-media/rameshwaramcafe-walkthrough.mp4` and [`docs/architecture/REFERENCE_STORYBOARD.md`](../../architecture/REFERENCE_STORYBOARD.md) now serve as the controlling reference specification for the 15-phase Thennan Cholai recreation roadmap in [`implementation_plan.md`](../../../implementation_plan.md). Zero competitor assets, logos, or copy may be carried into production.
 
 ## Contents
 - [REFERENCE_ANALYSIS.md](./REFERENCE_ANALYSIS.md) — Timestamped breakdown (`00:00`–`03:06`) of `reference-media/rameshwaramcafe-walkthrough.mp4` and live `therameshwaramcafe.org` audit.

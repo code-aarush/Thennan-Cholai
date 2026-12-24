@@ -16,7 +16,7 @@ export function SpatialTableSection() {
   const [detailOpen, setDetailOpen] = useState(false);
   const frameRef = useRef<HTMLDivElement>(null);
   const closeDetailRef = useRef<HTMLButtonElement>(null);
-  const pointer = usePointerParallax(frameRef, true);
+  usePointerParallax(frameRef, !detailOpen);
 
   const active = MENU_SPOTLIGHTS[activeIndex] ?? MENU_SPOTLIGHTS[0];
   const closeDetail = useCallback(() => setDetailOpen(false), []);
@@ -111,7 +111,8 @@ export function SpatialTableSection() {
               aria-label={`Inspect details for ${active.title}`}
               className="group relative block w-full overflow-hidden rounded-lg border border-gold/30 bg-forest-deep p-3 text-left transition-transform duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:p-4"
               style={{
-                transform: `rotateX(${pointer.y * -3}deg) rotateY(${pointer.x * 3.5}deg)`,
+                transform:
+                  'rotateX(calc(var(--py, 0) * -3deg)) rotateY(calc(var(--px, 0) * 3.5deg))',
               }}
             >
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-md bg-forest-deep">

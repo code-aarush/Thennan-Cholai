@@ -1,12 +1,12 @@
 # Design System — Thennan Cholai (தென்னஞ்சோலை)
 
-> **Status:** **ADAPTED BRAND SYSTEM** — Combines the approved **Enter the Grove** coconut-canopy identity (`04d666a`) with the official Thennan Cholai logo (`public/brand/thennan-cholai-logo.jpg`) and researched Ivory-Peach / Temple Red / Obsidian-Crimson tokens (`docs/research/rameshwaram-cafe/THEME_CONTEXT.md`). See [`docs/BRAND_ADAPTATION.md`](./BRAND_ADAPTATION.md) for provenance.
+> **Status:** **ADAPTED BRAND SYSTEM (Baseline + Recreation Target)** — Defines Thennan Cholai's official logo-derived colour tokens (`#FDF5EC` Ivory-Peach, `#F5E6D6` Sand-Peach, `#FFFDF9` Ivory, `#80210D` Temple Red, `#120705` Obsidian-Crimson, `#EA9044` Saffron Gold, `#FFE8C2` Cream Glow, `#23130E` Teakwood Ink, `#5E473E` Stone Ink). Forest Canopy tokens (`#18362B` / `#11261E`) remain in `src/app/globals.css` strictly for the pre-recreation `/` baseline until Phases 02–06 execute. See [`implementation_plan.md`](../../implementation_plan.md) and [`REFERENCE_STORYBOARD.md`](../architecture/REFERENCE_STORYBOARD.md).
 
 ---
 
 ## 1. Creative Direction
-**Premium Rustic South Indian Dining — Enter the Grove**  
-An editorial hospitality experience uniting Coimbatore's coconut-grove ambience (`#18362B` / `#11261E`) with the restaurant's official **Temple Red (`#80210D`), Saffron Gold (`#EA9044`), and Warm Cream-Peach (`#FFE8C2` / `#FDF5EC`)** brand identity.
+**Thennan Cholai (தென்னஞ்சோலை) — Reference-Aligned South Indian Editorial**  
+An unboxed editorial hospitality system pairing the walkthrough composition, typography scale, crisp `0px` photography framing, generous spacing (`120px–150px`), and dark/light rhythm of `rameshwaramcafe-walkthrough.mp4` with the official **Temple Red (`#80210D`), Saffron Gold (`#EA9044`), and Warm Cream-Peach (`#FFE8C2` / `#FDF5EC`)** brand identity.
 
 ---
 
@@ -34,9 +34,8 @@ An editorial hospitality experience uniting Coimbatore's coconut-grove ambience 
 
 ---
 
-## 3. Typography Pairing & Scale (Retained)
-- **Display / Headings (`--font-display`):** `Cormorant Garamond` (`500`, `600`, `700`, normal & italic)
-- **Body / UI (`--font-sans`):** `Plus Jakarta Sans` (`400`, `500`, `600`)
-- **Tamil Script (`--font-tamil`):** `Noto Sans Tamil` (`400`, `500`, `600`) for `தென்னஞ்சோலை`
-
-*(Spacing, container widths `max-w-7xl` / `max-w-3xl`, crisp `4px`–`8px` border radii, image ratios, and GSAP/CSS 3D motion principles remain unchanged from the approved foundation.)*
+## 3. Typography & Layout Rules (Current vs. Phase 02 Recreation Target)
+- **Display / Headings (`--font-display`):** `Cormorant Garamond` (`400`–`700`, normal & italic) — Target scale: `h1`: `80px`, `h2`: `48px`, floating italic phrases: `56px`, timeline numerals: `200px`, quotes: `28px`, footer links: `24px`.
+- **Body / UI (`--font-sans`):** `Plus Jakarta Sans` (`300`, `400`, `500`, `600`).
+- **Tamil Script (`--font-tamil`):** `Noto Serif Tamil` (editorial accents in Phase 02+) / `Noto Sans Tamil` (`தென்னஞ்சோலை`).
+- **Framing & Spacing:** Existing `/` baseline uses `4px`–`8px` corners; **Phase 02–14 recreation adopts sharp `0px` (`rounded-none`) editorial photography**, borderless `#F5E6D6` quote surfaces, organic deckled light-to-dark transitions, and `( ↗ )` circular hairline CTAs.

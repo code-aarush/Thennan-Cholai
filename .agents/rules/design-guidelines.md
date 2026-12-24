@@ -2,28 +2,28 @@
 trigger: always_on
 ---
 
-# Design Guidelines — Premium Rustic South Indian Dining
+# Design Guidelines — Editorial Reference Recreation (Thennan Cholai)
 
-> Note: These design tokens and visual rules are **PROPOSED** for the demonstration project and await client brand confirmation.
+> Target direction governed by `implementation_plan.md` (Phases 00–14) and `docs/architecture/REFERENCE_STORYBOARD.md`.
 
 ## Aesthetic Direction
-- **Theme:** Premium Rustic South Indian Dining — contemporary editorial restraint paired with natural coconut-grove warmth and illuminated evening ambience.
-- **Prioritise Genuine Photography:** Lead with full-bleed or cleanly framed client photographs. Never replace real restaurant photos with AI-generated imagery or generic stock photos.
+- **Theme:** Editorial South Indian Hospitality — recreating the airy spacing, dark/light dramatic cadence, horizontal motion choreography, and calm visual restraint of `reference-media/rameshwaramcafe-walkthrough.mp4`, adapted authentically for **Thennan Cholai**.
+- **Prioritise Genuine Photography & Motifs:** Use verified client photographs/reels and original Thennan Cholai *sikku kolam* / coconut-palm vector motifs. Never use competitor logos, competitor media, AI-generated imagery, or stock food photos.
 
-## Colour Tokens (Adapted Brand Identity)
+## Colour Tokens (Adapted Brand Palette)
 - **Official Logo Temple Red (Primary Accent):** `#80210D` (hover `#661909`)
-- **Official Logo Saffron Gold (Warm Lighting / Dark CTAs):** `#EA9044` (cream peach `#FFE8C2`)
-- **Forest Canopy (Hero Scrim & Act 03 Dining Room):** `#18362B` (deep canopy `#11261E`)
-- **Obsidian-Crimson (High-Contrast Footer & Modals):** `#120705`
-- **Ivory-Peach / Sand-Peach (Light Backgrounds):** `#FDF5EC` / `#F5E6D6` (border `#E2CBB5`)
-- **Teakwood Ink (Primary Body Text):** `#23130E` (muted secondary `#5E473E`)
+- **Official Logo Saffron Gold (Warm Accent / Dark Links):** `#EA9044` (cream glow `#FFE8C2`)
+- **Obsidian-Crimson (Dark Bands, Timeline & Footer):** `#120705` (with `#3E3E3E` hairline dividers)
+- **Ivory-Peach / Sand-Peach (Light Canvas & Borderless Tonal Cards):** `#FDF5EC` / `#F5E6D6` (hairline `#E2CBB5`)
+- **Ivory Ink (Primary Text on Dark):** `#FFFDF9` (secondary dark `#D6C3B6`)
+- **Teakwood Ink (Primary Body Text on Light):** `#23130E` (secondary `#5E473E`)
 
 ## Typography & Hierarchy
-- Pair an editorial serif display font (e.g., Cormorant Garamond or Playfair Display) for headings with a clean humanist sans-serif (e.g., Plus Jakarta Sans or Inter) for body copy, UI labels, and prices.
-- Use generous negative space, clear typographic scale, and restrained uppercase tracking for eyebrow labels.
+- Pair **`Cormorant Garamond`** (`400`–`700`, normal & italic) for expressive editorial display headings, oversized timeline numerals, and floating italic phrases with **`Plus Jakarta Sans`** (`300`–`600`) for navigation and concise body copy, and **`Noto Serif Tamil`** / **`Noto Sans Tamil`** for Tamil accents.
+- Ensure readable contrast without relying on `mix-blend-mode: difference` over saturated orange/cream video frames.
 
-## Layout, Cards & Motion
-- Avoid generic restaurant templates, heavy drop shadows, excessive gradients, unnecessary glassmorphism, and overly rounded dashboard-style cards (prefer crisp `4px`–`8px` radii).
-- Keep motion subtle and purposeful (gentle fades, smooth transitions, `prefers-reduced-motion` respected). Never add distracting or gratuitous animations.
-- Design mobile-first; ensure 9:16 vertical reels and 4:3/16:9/3:4 photographs are framed without awkward cropping.
+## Layout, Framing & Motion
+- Use crisp sharp-edged editorial photography (`0px` radius / `rounded-none`), negative-margin overlaps, generous negative space (`120–150px` desktop section rhythm), organic light-to-dark section transitions, and `( ↗ )` ghost circular outline CTAs.
+- Avoid boxed grey rectangular borders, repeating dot-tile backgrounds behind text, heavy drop shadows, gratuitous glassmorphism (limit blur cleanly to scrolled sticky header / modals), and generic card-heavy layouts.
+- Drive pinned hero portal scaling and horizontal timeline tracks with `GSAP + ScrollTrigger` (`gsap.context()` + `gsap.matchMedia()`), always providing clean `<1024px` vertical stacking and `prefers-reduced-motion` alternatives.
 

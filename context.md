@@ -34,18 +34,17 @@ The eventual demo website will showcase four principal capabilities (**PROPOSED*
 4. **Location & Contact Information:** Coimbatore context, Google Maps link/directions placeholder, and structured slots for phone, WhatsApp, and operating hours.
 
 ## 6. Brand Identity & Visual Direction
-- **Creative Direction:** *Premium Rustic South Indian Dining — Enter the Grove* (**CONFIRMED** base composition)
+- **Controlling Visual & UX Objective:** Recreate the editorial layout architecture, section sequencing, motion choreography, and multi-page UX demonstrated in `reference-media/rameshwaramcafe-walkthrough.mp4` ([`docs/architecture/REFERENCE_STORYBOARD.md`](./docs/architecture/REFERENCE_STORYBOARD.md)), executed via the 15-phase programme in [`implementation_plan.md`](./implementation_plan.md) (**CONFIRMED** programme directive).
+- **Current Implemented Code Baseline (`src/`):** The repository currently renders a single-route `/` 5-act *Enter the Grove* prototype (`HeroArrivalSection`, `GroveJourneySection`, `SpatialTableSection`, `FireGallerySection`, `InvitationSection`) preserved as the technical baseline while executing Phases 00–14.
 - **Official Brand Logo:** `public/brand/thennan-cholai-logo.jpg` (`447×447` JPEG copied losslessly from owner-supplied `reference-media/Logo/logo..jpg`) — features two cream coconut palms, serif `Thennan Cholai` wordmark, `SUVAIYIN SORGAM`, and a Tamil *sikku kolam* border on `#80210D` Temple Red (**CONFIRMED**).
-- **Adopted Brand Palette (Harmonised in `docs/BRAND_ADAPTATION.md` & `src/app/globals.css`):**
-  - Temple Red (Official Logo BG / Primary Accent): `#80210D`
-  - Saffron Gold (Official Logo Wordmark / Dark CTAs): `#EA9044`
-  - Cream Peach (Official Logo Palms / Luminous Accent): `#FFE8C2`
-  - Ivory-Peach Canvas: `#FDF5EC` · Sand-Peach Surface: `#F5E6D6`
-  - Forest Canopy (`#18362B` / `#11261E`) for nocturnal garden hero & Act 03 canopy dining room
-  - Obsidian-Crimson (`#120705`) for high-contrast footer, modals & dark invitation banner
+- **Target Adapted Palette (`docs/design/DESIGN_SYSTEM.md` & `src/app/globals.css`):**
+  - Ivory-Peach Canvas (`#FDF5EC`) · Borderless Sand-Peach Plane (`#F5E6D6`) · Ivory Highlight Ink (`#FFFDF9`)
+  - Temple Red Accent (`#80210D`) · Obsidian-Crimson Dark Bands & Footer (`#120705`)
+  - Saffron Gold Accent (`#EA9044`) · Cream Peach Glow (`#FFE8C2`)
   - Teakwood Ink (`#23130E`) & Stone Ink (`#5E473E`)
-- **Typography:** `Cormorant Garamond`, `Plus Jakarta Sans`, and `Noto Sans Tamil`.
-- **Anti-Patterns to Avoid:** Generic restaurant templates, heavy gradients, unnecessary glassmorphism, overly rounded dashboard cards, AI-generated or generic stock food photography.
+  - *(Note: Forest Canopy `#18362B` / `#11261E` remains in `globals.css` for the existing `/` baseline until Phase 02–06 recreation replaces those sections.)*
+- **Typography:** `Cormorant Garamond` (display normal & italic), `Plus Jakarta Sans` (UI & body), and `Noto Serif Tamil` / `Noto Sans Tamil` (`தென்னஞ்சோலை`).
+- **Editorial Craft Guardrails:** Sharp `0px` photography framing, generous whitespace, single focal thought per scroll band, genuine client media only, zero Rameshwaram Cafe brand/photo/copy leakage.
 
 ## 7. Actual Client Media Inventory Summary
 All 13 expected photographs and 4 expected videos are present in `Thennan_Cholai_Media/` (**CONFIRMED**):
@@ -55,7 +54,7 @@ All 13 expected photographs and 4 expected videos are present in `Thennan_Cholai
 - `Videos/` (4 vertical 9:16 `.mp4` Instagram reels, 17.81s to 35.99s)
 - **Important Legal/Rights Note:** `Source.txt` and `Gallery.html` state that photographer and music permissions must be confirmed with the client before public production launch (**PENDING CLIENT INPUT**).
 
-See `docs/ASSET_INVENTORY.md` for complete dimensions, file sizes, aspect ratios, and placement recommendations.
+See [`docs/operations/ASSET_INVENTORY.md`](./docs/operations/ASSET_INVENTORY.md) for complete dimensions, file sizes, aspect ratios, governance policy, and placement details.
 
 ## 8. Confirmed Business Information
 - Business name: **Thennan Cholai** (`தென்னஞ்சோலை`)
@@ -71,7 +70,7 @@ See `docs/ASSET_INVENTORY.md` for complete dimensions, file sizes, aspect ratios
 - Phone number & WhatsApp booking number (**UNKNOWN**)
 - Operating hours & peak/weekend dining policies (**UNKNOWN**)
 - Private tent reservation rules, capacity, and minimum spend (**UNKNOWN**)
-- Official approved logo vector/file (**UNKNOWN**)
+- Official approved transparent SVG vector logo (**PENDING CLIENT INPUT** — raster `447×447` JPEG logo already supplied at `public/brand/thennan-cholai-logo.jpg`)
 - Photographer/reel copyright & music licensing clearance (**PENDING CLIENT INPUT**)
 
 ## 10. Technical Stack & Architectural Decisions
@@ -79,8 +78,8 @@ See `docs/ASSET_INVENTORY.md` for complete dimensions, file sizes, aspect ratios
 - **Styling:** Tailwind CSS v4 (**CONFIRMED** — initialised)
 - **Icons:** `lucide-react` (**CONFIRMED**)
 - **Package Manager:** `npm` (**CONFIRMED**)
-- **Motion:** Native CSS transitions by default; Framer Motion deferred unless justified (**PROPOSED**)
-- **Data Layer:** Static TypeScript modules under `src/data/` with strict interfaces in `src/types/` (**PROPOSED**)
+- **Motion:** **GSAP + ScrollTrigger** (`HeroArrivalSection`, `GroveJourneySection`) paired with CSS 3D transforms, CSS-variable `usePointerParallax`, and `IntersectionObserver` (`Reveal`) (**CONFIRMED**)
+- **Data Layer:** Static TypeScript modules under `src/data/` with strict interfaces in `src/types/` (**CONFIRMED**)
 
 ## 11. Project Constraints
 - Frontend-only demonstration; **no** database, authentication, payment gateway, online ordering, or admin dashboard.
@@ -96,14 +95,13 @@ See `docs/ASSET_INVENTORY.md` for complete dimensions, file sizes, aspect ratios
 | Contact & Map | Coimbatore reference + structured placeholders | Verified address, click-to-call, WhatsApp deep-links, embedded map |
 
 ## 13. Current Development Status
-- **Repository Cleanup (`chore/repository-cleanup`):** **Completed** — Removed SHA-256 duplicates, dead code (`useScrollProgress.ts`, unused starter SVGs, `GALLERY_ITEMS`), consolidated modal/drawer lifecycle into `useDialogLifecycle.ts`, centralised `MENU_SPOTLIGHTS` & `VIDEO_REELS` in `src/data/`, reconciled stale docs, and added audit/governance deliverables (`docs/CLEANUP_SUMMARY.md`).
-- **Preserved Research Knowledge Base (`21340cf`):** All Rameshwaram Cafe reference analysis, teammate theme observations, business/menu research, and reference media have been preserved separately under [`docs/RESEARCH_KNOWLEDGE_INDEX.md`](./docs/RESEARCH_KNOWLEDGE_INDEX.md), [`docs/research/rameshwaram-cafe/`](./docs/research/rameshwaram-cafe/), and `reference-media/`.
-- **Design Governance:** The Rameshwaram Cafe material is **design research and inspiration only**. It does **not** automatically supersede the approved **Enter the Grove** Thennan Cholai design. Any future integration requires deliberate, separate owner approval.
-- **Collaboration Setup:** `CONTRIBUTING.md`, `docs/TEAM_ONBOARDING.md`, and `.github/PULL_REQUEST_TEMPLATE.md` remain active (`https://github.com/code-aarush/Thennan-Cholai.git`).
-- **Phases 4–9:** Standalone subpages (`/menu`, `/reserve`, `/gallery`, `/contact`) and final client deployment remain pending.
+- **15-Phase Recreation Programme (`implementation_plan.md`):** **`Phase 00 COMPLETE`** (`REFERENCE_STORYBOARD.md`, `REFERENCE_INTERACTION_SPEC.md`, `REFERENCE_GAP_ANALYSIS.md`) · **`Phase 01 IN PROGRESS`** (`ASSET_MAPPING.md`, `VIDEO_ASSET_ANALYSIS.md`, `COCONUT_CANOPY_DESIGN_SPEC.md` complete; awaiting SVG creation & owner sign-offs) · **`Phase 02 BLOCKED`** by Phase 01 exit gate (`EDITORIAL_DESIGN_SYSTEM.md`, `COCONUT_CANOPY_MOTION_SPEC.md`, `HOMEPAGE_LAYOUT_BLUEPRINT.md`, `RESPONSIVE_DESIGN_SPEC.md` written; token application & geometric test gated) · **`Phases 03–14 NOT STARTED`**.
+- **Design Governance:** `reference-media/rameshwaramcafe-walkthrough.mp4` and the Phase 00–02 specification suite govern the visual layout, sequencing, Coconut Canopy reveal, motion choreography, navigation, and multi-page recreation for Thennan Cholai. External factual directories and competitor research in [`docs/research/RESEARCH_KNOWLEDGE_INDEX.md`](./docs/research/RESEARCH_KNOWLEDGE_INDEX.md) must never override verified Thennan Cholai ownership boundaries or introduce competitor assets/copy.
+- **Repository Cleanup (Operations Clean Slate 2.0–2.2):** Cleaned `docs/` structure (`design/`, `architecture/`, `operations/`, `research/`, `archive/`), fixed `usePointerParallax` GSAP transform separation & stale rAF handling, `FireGallerySection` video/keyboard resilience, `ReservationModal` Escape reset, and verified clean `lint`/`typecheck`/`build`.
+- **Current Code Baseline:** Active `/` prototype reflects the pre-recreation 5-act *Enter the Grove* build until Phases 01–02 pass exit gates and Phases 03–14 execute sequentially.
 
 ## 14. Next Development Milestones
-1. Review and merge `restore/approved-thennan-design` into `main` via Pull Request.
-2. Perform live Chrome visual QA of the restored 5-act homepage across desktop and mobile viewports.
-3. Decide deliberately whether to adopt any verified business facts or design ideas from [`docs/RESEARCH_KNOWLEDGE_INDEX.md`](./docs/RESEARCH_KNOWLEDGE_INDEX.md).
+1. Complete remaining **Phase 01** actions (`implementation_plan.md`): author original `public/brand/*.svg` vectors per `COCONUT_CANOPY_DESIGN_SPEC.md`, approve staged `09..18.webp` & `hero-portal.mp4` promotion, and lock CTA/public-data policy.
+2. Unblock & complete **Phase 02**: apply updated `globals.css`/`layout.tsx` tokens, `GhostCtaButton`/`KolamWatermark`/`OrganicBlend` primitives, and test `coconut-canopy-mask.svg` geometry across desktop & mobile ratios.
+3. Progress sequentially through **Phase 03** (Navigation) → **Phase 04** (Coconut Canopy Hero) → **Phases 05–14**.
 

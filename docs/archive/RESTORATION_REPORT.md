@@ -32,7 +32,7 @@ Repository history on `origin/main` contains exactly two commits: `04d666a` (the
 - `src/lib/inquiries.ts`, `src/types/inquiry.ts`
 
 ## 4. Research & Theme Context Preserved (Zero Data Loss)
-- **Knowledge Base:** Created [`docs/RESEARCH_KNOWLEDGE_INDEX.md`](./RESEARCH_KNOWLEDGE_INDEX.md) and [`docs/research/rameshwaram-cafe/`](./research/rameshwaram-cafe/) (`README.md`, `REFERENCE_ANALYSIS.md`, `THEME_CONTEXT.md`, `VISUAL_REFERENCES.md`, `INTERACTION_PATTERNS.md`, `NAVIGATION_AND_UX.md`, `ASSET_REFERENCES.md`, `sources/THENNAN_CHOLAI_RESEARCH_AND_REPO_ANALYSIS.md`).
+- **Knowledge Base:** Created [`RESEARCH_KNOWLEDGE_INDEX.md`](../research/RESEARCH_KNOWLEDGE_INDEX.md) and [`docs/research/rameshwaram-cafe/`](../research/rameshwaram-cafe/) (`README.md`, `REFERENCE_ANALYSIS.md`, `THEME_CONTEXT.md`, `VISUAL_REFERENCES.md`, `INTERACTION_PATTERNS.md`, `NAVIGATION_AND_UX.md`, `ASSET_REFERENCES.md`, `sources/THENNAN_CHOLAI_RESEARCH_AND_REPO_ANALYSIS.md`).
 - **Original Research Docs Kept Intact:** `RAMESHWARAM_CAFE_REFERENCE_ANALYSIS.md` and `docs/THENNAN_CHOLAI_RESEARCH_AND_REPO_ANALYSIS.md`.
 - **Reference Media Kept Intact:** `reference-media/rameshwaramcafe-walkthrough.mp4` and `reference-media/internet-assets/`.
 - **Teammate-Staged Assets Relocated (not deleted):** `public/media/{brand/*,photos/09..18*.webp,videos/hero-portal.mp4}` → `reference-media/teammate-staged-assets/`.

@@ -1,8 +1,8 @@
 # Thennan Cholai (தென்னஞ்சோலை) — Website Demonstration
 
 > **Tagline:** *Suvaiyin Sorgam*  
-> **Creative Concept:** *Enter the Grove*  
-> **Status:** Interactive Demonstration Prototype (Not Production-Ready)
+> **Controlling Programme:** Reference-Aligned Editorial Recreation ([`implementation_plan.md`](./implementation_plan.md) · [`REFERENCE_STORYBOARD.md`](./docs/architecture/REFERENCE_STORYBOARD.md))  
+> **Status:** Foundation Architecture Active — **Phase 00 `COMPLETE` · Phase 01 `IN PROGRESS` · Phase 02 `BLOCKED` on Phase 01** (current `/` runs clean pre-recreation baseline)
 
 ---
 
@@ -55,8 +55,12 @@ npm run build
 ```text
 Thennan-Cholai/
 ├── .agents/rules/           # Antigravity modular coding, design & content rules
-├── .github/                 # Pull Request template
-├── docs/                    # Architecture, design system, motion, asset inventory, onboarding
+├── docs/
+│   ├── architecture/        # ARCHITECTURE.md, DECISIONS.md, REFERENCE_STORYBOARD.md, REFERENCE_INTERACTION_SPEC.md, REFERENCE_GAP_ANALYSIS.md
+│   ├── archive/             # Historical audit snapshots & superseded specs
+│   ├── design/              # DESIGN_SYSTEM.md, BRAND_ADAPTATION.md, MOTION_SYSTEM.md, EDITORIAL_DESIGN_SYSTEM.md, COCONUT_CANOPY_*, HOMEPAGE_LAYOUT_BLUEPRINT.md, RESPONSIVE_DESIGN_SPEC.md
+│   ├── operations/          # DEVELOPER_GUIDE.md, ASSET_INVENTORY.md, ASSET_MAPPING.md, VIDEO_ASSET_ANALYSIS.md, CONTENT_REQUIREMENTS.md
+│   └── research/            # RESEARCH_KNOWLEDGE_INDEX.md + rameshwaram-cafe/
 ├── public/
 │   ├── brand/               # Official runtime logo (thennan-cholai-logo.jpg)
 │   └── media/               # 17 optimised runtime photos, reel stills, and MP4 reels
@@ -75,7 +79,7 @@ Thennan-Cholai/
 ```
 
 ## Collaboration Workflow
-1. Read [CONTRIBUTING.md](./CONTRIBUTING.md) and [docs/TEAM_ONBOARDING.md](./docs/TEAM_ONBOARDING.md).
+1. Read [CONTRIBUTING.md](./CONTRIBUTING.md) and [docs/operations/DEVELOPER_GUIDE.md](./docs/operations/DEVELOPER_GUIDE.md).
 2. Branch off `main` (`feature/...`, `fix/...`, `design/...`, `docs/...`).
 3. Run `npm run lint`, `npm run typecheck`, and `npm run build` before opening a Pull Request.
 
@@ -83,23 +87,14 @@ Thennan-Cholai/
 - [context.md](./context.md) — Canonical project memory and confirmed/pending facts
 - [AGENTS.md](./AGENTS.md) — Mandatory instructions for AI coding agents
 - [CONTRIBUTING.md](./CONTRIBUTING.md) — Git & PR guidelines
-- [docs/TEAM_ONBOARDING.md](./docs/TEAM_ONBOARDING.md) — Developer onboarding guide
-- [implementation_plan.md](./implementation_plan.md) — Phased roadmap and acceptance criteria
-- [docs/ASSET_INVENTORY.md](./docs/ASSET_INVENTORY.md) — Complete audit of all 13 photos and 4 videos
-- [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md) — Proposed visual tokens, typography, and layout rules
-- [docs/CREATIVE_DIRECTION.md](./docs/CREATIVE_DIRECTION.md) — Creative thesis & materiality
-- [docs/IMMERSIVE_EXPERIENCE_SPEC.md](./docs/IMMERSIVE_EXPERIENCE_SPEC.md) — Five-act spatial narrative
-- [docs/MOTION_SYSTEM.md](./docs/MOTION_SYSTEM.md) — GSAP & CSS 3D motion architecture
-- [docs/INTERACTION_SPEC.md](./docs/INTERACTION_SPEC.md) — Signature interaction specifications
-- [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) — Application architecture and data flow
-- [docs/CONTENT_REQUIREMENTS.md](./docs/CONTENT_REQUIREMENTS.md) — Information checklist needed from the client
-- [docs/DECISIONS.md](./docs/DECISIONS.md) — Architectural decision log
-- [docs/REPOSITORY_STRUCTURE.md](./docs/REPOSITORY_STRUCTURE.md) — Final directory architecture
-- [docs/MAINTENANCE_GUIDE.md](./docs/MAINTENANCE_GUIDE.md) — Developer & AI agent maintenance guide
-- [docs/ASSET_GOVERNANCE.md](./docs/ASSET_GOVERNANCE.md) — Media & brand asset separation rules
-- [docs/RESEARCH_KNOWLEDGE_INDEX.md](./docs/RESEARCH_KNOWLEDGE_INDEX.md) — Preserved Rameshwaram Cafe & competitor research (reference only)
-- [docs/CLEANUP_SUMMARY.md](./docs/CLEANUP_SUMMARY.md) — Repository cleanup summary (`chore/repository-cleanup`)
+- [implementation_plan.md](./implementation_plan.md) — **Single canonical 15-phase development roadmap (`PHASE-00`..`PHASE-14`)**
+- **Phase 00 Forensics:** [REFERENCE_STORYBOARD.md](./docs/architecture/REFERENCE_STORYBOARD.md) · [REFERENCE_INTERACTION_SPEC.md](./docs/architecture/REFERENCE_INTERACTION_SPEC.md) · [REFERENCE_GAP_ANALYSIS.md](./docs/architecture/REFERENCE_GAP_ANALYSIS.md)
+- **Phase 01 Asset & Mask Specs:** [ASSET_MAPPING.md](./docs/operations/ASSET_MAPPING.md) · [VIDEO_ASSET_ANALYSIS.md](./docs/operations/VIDEO_ASSET_ANALYSIS.md) · [COCONUT_CANOPY_DESIGN_SPEC.md](./docs/design/COCONUT_CANOPY_DESIGN_SPEC.md)
+- **Phase 02 Design Blueprints:** [EDITORIAL_DESIGN_SYSTEM.md](./docs/design/EDITORIAL_DESIGN_SYSTEM.md) · [COCONUT_CANOPY_MOTION_SPEC.md](./docs/design/COCONUT_CANOPY_MOTION_SPEC.md) · [HOMEPAGE_LAYOUT_BLUEPRINT.md](./docs/design/HOMEPAGE_LAYOUT_BLUEPRINT.md) · [RESPONSIVE_DESIGN_SPEC.md](./docs/design/RESPONSIVE_DESIGN_SPEC.md)
+- **Operations & Architecture:** [DEVELOPER_GUIDE.md](./docs/operations/DEVELOPER_GUIDE.md) · [ASSET_INVENTORY.md](./docs/operations/ASSET_INVENTORY.md) · [CONTENT_REQUIREMENTS.md](./docs/operations/CONTENT_REQUIREMENTS.md) · [ARCHITECTURE.md](./docs/architecture/ARCHITECTURE.md) · [DECISIONS.md](./docs/architecture/DECISIONS.md)
+- **Legacy Baseline & Archive:** [DESIGN_SYSTEM.md](./docs/design/DESIGN_SYSTEM.md) · [BRAND_ADAPTATION.md](./docs/design/BRAND_ADAPTATION.md) · [MOTION_SYSTEM.md](./docs/design/MOTION_SYSTEM.md) · [RESEARCH_KNOWLEDGE_INDEX.md](./docs/research/RESEARCH_KNOWLEDGE_INDEX.md) · [docs/archive/README.md](./docs/archive/README.md)
 
 ## Current Status
-- **Completed:** Foundation, Design System, Media Integration, and 5-Act Interactive Homepage Prototype.
-- **Pending:** Standalone `/menu`, `/reserve`, `/gallery`, `/contact` routes, browser visual QA screenshots, and client-confirmed business details.
+- **Phase 00 (`COMPLETE`):** Full two-pass walkthrough forensics (`00:00–03:06`), interaction/state-machine specs, and 31-file `src/` gap audit completed on disk.
+- **Phase 01 (`IN PROGRESS`):** Asset forensics, video codec/visual audit, and twin-coconut-palm silhouette geometry spec completed; awaiting SVG authoring (`public/brand/*.svg`) and owner sign-offs before Phase 02 execution (`BLOCKED`).
+- **Phases 03–14 (`NOT STARTED`):** Gated until Phases 00, 01, and 02 achieve `COMPLETE` acceptance.
